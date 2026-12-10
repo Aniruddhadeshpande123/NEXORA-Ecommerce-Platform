@@ -1,0 +1,49 @@
+/*
+  variables.css – the NEXORA design system.
+  CSS custom properties ("variables") let us define each color, size and
+  shadow ONCE and reuse it everywhere with var(--name).
+  To change the whole look of the site, change the values here.
+*/
+:root {
+  /* Brand colors */
+  --navy-900: #0a1033;   /* deepest navy: footer, hero card, headings */
+  --navy-800: #121a4a;
+  --navy-700: #1d2763;
+  --violet-600: #6d28d9; /* main accent: buttons, links, badges */
+  --violet-500: #7c3aed;
+  --violet-400: #a78bfa;
+  --violet-100: #ede9fe; /* soft violet backgrounds */
+  --violet-50: #f6f3ff;
+
+  /* Neutrals */
+  --white: #ffffff;
+  --gray-50: #f8f9fc;    /* page sections */
+  --gray-100: #f1f3f8;
+  --gray-200: #e4e7f0;   /* borders */
+  --gray-400: #9aa1b9;
+  --gray-600: #5b6178;   /* secondary text */
+  --gray-900: #14172b;   /* primary text */
+
+  /* Status colors */
+  --success: #059669;
+  --danger: #dc2626;
+  --star: #f5a524;
+
+  /* Typography */
+  --font-heading: 'Sora', system-ui, sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+
+  /* Shape and depth */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+  --shadow-sm: 0 1px 2px rgba(10, 16, 51, 0.06);
+  --shadow-md: 0 8px 24px rgba(10, 16, 51, 0.08);
+  --shadow-lg: 0 20px 50px rgba(10, 16, 51, 0.14);
+
+  /* Layout */
+  --container: 1240px;
+  --nav-height: 72px;
+  --transition: 180ms ease;
+}

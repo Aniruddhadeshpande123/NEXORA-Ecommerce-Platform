@@ -1,0 +1,62 @@
+/* auto-fill + minmax creates as many columns as fit, each at least 240px.
+   This makes the grid responsive without writing many media queries. */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 22px;
+}
+
+/* Phones: always exactly 2 columns */
+@media (max-width: 560px) {
+  .product-grid {
+    /* minmax(0, 1fr) lets columns shrink below their content width,
+       so long prices or names never push the page wider than the screen */
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+
+.product-grid__empty {
+  padding: 60px 20px;
+  text-align: center;
+  color: var(--gray-600);
+  background: var(--gray-50);
+  border-radius: var(--radius-lg);
+}
+
+/* ---------- Loading skeleton ---------- */
+.product-skeleton {
+  padding: 12px;
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-lg);
+}
+
+.product-skeleton__image,
+.product-skeleton__line {
+  border-radius: var(--radius-md);
+  background: linear-gradient(90deg, var(--gray-100) 25%, var(--gray-50) 50%, var(--gray-100) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.2s infinite linear;
+}
+
+.product-skeleton__image {
+  aspect-ratio: 1;
+}
+
+.product-skeleton__line {
+  height: 14px;
+  margin-top: 14px;
+}
+
+.product-skeleton__line--short {
+  width: 55%;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}

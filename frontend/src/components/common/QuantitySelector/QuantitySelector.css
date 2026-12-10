@@ -1,0 +1,51 @@
+.qty {
+  display: inline-flex;
+  align-items: center;
+  height: 48px;
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-pill);
+  background: var(--white);
+}
+
+.qty__btn {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 100%;
+  border-radius: var(--radius-pill);
+  color: var(--navy-900);
+  font-size: 16px;
+  transition: background var(--transition), color var(--transition);
+}
+
+.qty__btn:hover:not(:disabled) {
+  background: var(--violet-50);
+  color: var(--violet-600);
+}
+
+.qty__btn:disabled {
+  color: var(--gray-200);
+  cursor: not-allowed;
+}
+
+.qty__value {
+  min-width: 32px;
+  text-align: center;
+  font-weight: 700;
+  color: var(--navy-900);
+}
+
+/* Smaller version used inside cart rows */
+.qty--sm {
+  height: 38px;
+}
+
+.qty--sm .qty__btn {
+  width: 36px;
+  font-size: 14px;
+}
+
+.qty--sm .qty__value {
+  min-width: 26px;
+  font-size: 14px;
+}

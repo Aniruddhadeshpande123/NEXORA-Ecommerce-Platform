@@ -1,0 +1,45 @@
+# Frontend
+node_modules/
+dist/
+build/
+coverage/
+
+# Backend
+target/
+*.class
+*.jar
+
+# IDE configuration
+.idea/
+.vscode/
+.settings/
+.classpath
+.project
+*.iml
+
+# Sensitive configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+
+# Postman - pending credential review
+postman/
+
+# Database backups
+*.sql
+*.dump
+
+# Logs
+*.log
+logs/
+
+# Product images - pending permission review
+frontend/public/images/
+
+# Operating system
+.DS_Store
+Thumbs.db

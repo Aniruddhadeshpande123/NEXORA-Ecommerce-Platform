@@ -1,0 +1,58 @@
+.search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 46px;
+  background: var(--gray-100);
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  transition: border-color var(--transition), background var(--transition),
+    box-shadow var(--transition);
+}
+
+/* :focus-within applies when the input inside the form has focus */
+.search:focus-within {
+  background: var(--white);
+  border-color: var(--violet-400);
+  box-shadow: 0 0 0 4px var(--violet-100);
+}
+
+.search__icon {
+  position: absolute;
+  left: 18px;
+  color: var(--gray-400);
+  font-size: 18px;
+  pointer-events: none;
+}
+
+.search__input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0 12px 0 48px;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 15px;
+}
+
+.search__input::placeholder {
+  color: var(--gray-400);
+}
+
+.search__button {
+  height: 36px;
+  margin-right: 5px;
+  padding: 0 18px;
+  border-radius: var(--radius-pill);
+  background: var(--navy-900);
+  color: var(--white);
+  font-weight: 600;
+  font-size: 14px;
+  transition: background var(--transition);
+}
+
+.search__button:hover {
+  background: var(--violet-600);
+}

@@ -1,3 +1,5 @@
+import AdminCustomerManager from "./AdminCustomerManager";
+import { getCustomerCount } from "../api/customerService";
 import AdminProductManager from "./AdminProductManager";
 import { useEffect, useState } from "react";
 import { getAllOrders, updateOrderStatus } from "../api/orderService";
@@ -15,6 +17,7 @@ const nextStatus = {
 export default function AdminDashboardPage() {
   const [orders, setOrders] = useState([]);
   const [products, setProducts] = useState([]);
+  const [customerCount, setCustomerCount] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [updating, setUpdating] = useState(null);
@@ -24,13 +27,16 @@ export default function AdminDashboardPage() {
     setError("");
 
     try {
-      const [orderData, productData] = await Promise.all([
-        getAllOrders(),
-        getProducts()
-      ]);
+      const [orderData, productData, customerData] =
+  await Promise.all([
+    getAllOrders(),
+    getProducts(),
+    getCustomerCount()
+  ]);
 
       setOrders(orderData);
       setProducts(productData);
+      setCustomerCount(customerData.totalCustomers);
 
     } catch {
       setError("Unable to load dashboard.");
@@ -100,6 +106,7 @@ export default function AdminDashboardPage() {
 
         {[
           ["Total Products", products.length],
+          ["Total Customers", customerCount ?? "—"],
           ["Total Orders", orders.length],
           ["Pending Orders", pending],
           ["Delivered Orders", delivered],
@@ -198,7 +205,7 @@ export default function AdminDashboardPage() {
         products={products}
         onRefresh={loadDashboard}
       />
-
+       <AdminCustomerManager />
     </div>
   );
 }

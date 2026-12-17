@@ -1,16 +1,20 @@
 package com.nexora.backend.exception;
 
 import jakarta.servlet.http.HttpServletRequest;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+
 import org.springframework.web.HttpRequestMethodNotSupportedException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
+import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 import java.time.LocalDateTime;
@@ -20,119 +24,286 @@ import java.util.Map;
 /**
  * GLOBAL EXCEPTION HANDLER
  *
- * @RestControllerAdvice = "watch ALL controllers". When any controller,
- * service or repository throws an exception, Spring looks here for a method
- * annotated @ExceptionHandler(ThatExceptionType.class) and calls it.
- * The method builds a clean JSON error instead of a long Java stack trace.
- *
- * Without this class, the client would get Spring's default error page and
- * our services would need try/catch blocks everywhere.
+ * Centralized exception handling for all REST controllers.
+ * Returns structured JSON error responses to the client.
  */
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
-    // A logger writes messages to the console/log file (better than System.out).
-    private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
+    private static final Logger log =
+            LoggerFactory.getLogger(GlobalExceptionHandler.class);
 
-    /** 404 - our own "not found" exception. */
+    // ==========================================
+    // 1. RESOURCE NOT FOUND - 404
+    // ==========================================
+
     @ExceptionHandler(ResourceNotFoundException.class)
-    public ResponseEntity<ErrorResponse> handleNotFound(ResourceNotFoundException ex,
-                                                        HttpServletRequest request) {
-        return build(HttpStatus.NOT_FOUND, ex.getMessage(), request, null);
+    public ResponseEntity<ErrorResponse> handleNotFound(
+            ResourceNotFoundException ex,
+            HttpServletRequest request) {
+
+        return build(
+                HttpStatus.NOT_FOUND,
+                ex.getMessage(),
+                request,
+                null
+        );
     }
 
-    /** 401 - wrong email or password at login. */
+    // ==========================================
+    // 2. UNAUTHORIZED - 401
+    // ==========================================
+
     @ExceptionHandler(UnauthorizedException.class)
-    public ResponseEntity<ErrorResponse> handleUnauthorized(UnauthorizedException ex,
-                                                            HttpServletRequest request) {
-        return build(HttpStatus.UNAUTHORIZED, ex.getMessage(), request, null);
+    public ResponseEntity<ErrorResponse> handleUnauthorized(
+            UnauthorizedException ex,
+            HttpServletRequest request) {
+
+        return build(
+                HttpStatus.UNAUTHORIZED,
+                ex.getMessage(),
+                request,
+                null
+        );
     }
 
-    /** 409 - duplicate (product name or email). */
+    // ==========================================
+    // 3. DUPLICATE RESOURCE - 409
+    // ==========================================
+
     @ExceptionHandler(DuplicateResourceException.class)
-    public ResponseEntity<ErrorResponse> handleDuplicate(DuplicateResourceException ex,
-                                                         HttpServletRequest request) {
-        return build(HttpStatus.CONFLICT, ex.getMessage(), request, null);
+    public ResponseEntity<ErrorResponse> handleDuplicate(
+            DuplicateResourceException ex,
+            HttpServletRequest request) {
+
+        return build(
+                HttpStatus.CONFLICT,
+                ex.getMessage(),
+                request,
+                null
+        );
     }
 
-    /** 400 - business-rule violation. */
+    // ==========================================
+    // 4. BAD REQUEST - 400
+    // ==========================================
+
     @ExceptionHandler(BadRequestException.class)
-    public ResponseEntity<ErrorResponse> handleBadRequest(BadRequestException ex,
-                                                          HttpServletRequest request) {
-        return build(HttpStatus.BAD_REQUEST, ex.getMessage(), request, null);
+    public ResponseEntity<ErrorResponse> handleBadRequest(
+            BadRequestException ex,
+            HttpServletRequest request) {
+
+        return build(
+                HttpStatus.BAD_REQUEST,
+                ex.getMessage(),
+                request,
+                null
+        );
     }
 
-    /**
-     * 400 - @Valid failed (e.g. name is blank, price is negative).
-     * We collect every broken rule as  field name -> message.
-     */
+    // ==========================================
+    // 5. VALIDATION ERROR - 400
+    // ==========================================
+
     @ExceptionHandler(MethodArgumentNotValidException.class)
-    public ResponseEntity<ErrorResponse> handleValidation(MethodArgumentNotValidException ex,
-                                                          HttpServletRequest request) {
-        // LinkedHashMap keeps the order in which errors were added.
-        Map<String, String> fieldErrors = new LinkedHashMap<>();
-        ex.getBindingResult().getFieldErrors().forEach(error ->
-                // putIfAbsent: keep only the first message per field
-                fieldErrors.putIfAbsent(error.getField(), error.getDefaultMessage()));
+    public ResponseEntity<ErrorResponse> handleValidation(
+            MethodArgumentNotValidException ex,
+            HttpServletRequest request) {
 
-        return build(HttpStatus.BAD_REQUEST, "Validation failed", request, fieldErrors);
-    }
+        Map<String, String> fieldErrors =
+                new LinkedHashMap<>();
 
-    /** 400 - the JSON body is broken (missing comma, text where a number is expected...). */
-    @ExceptionHandler(HttpMessageNotReadableException.class)
-    public ResponseEntity<ErrorResponse> handleUnreadableJson(HttpMessageNotReadableException ex,
-                                                              HttpServletRequest request) {
-        return build(HttpStatus.BAD_REQUEST,
-                "Request body is missing or is not valid JSON", request, null);
-    }
+        ex.getBindingResult()
+                .getFieldErrors()
+                .forEach(error ->
+                        fieldErrors.putIfAbsent(
+                                error.getField(),
+                                error.getDefaultMessage()
+                        )
+                );
 
-    /** 400 - wrong type in the URL, e.g. /api/products/abc (id must be a number). */
-    @ExceptionHandler(MethodArgumentTypeMismatchException.class)
-    public ResponseEntity<ErrorResponse> handleTypeMismatch(MethodArgumentTypeMismatchException ex,
-                                                            HttpServletRequest request) {
-        String message = "Invalid value '" + ex.getValue() + "' for parameter '" + ex.getName() + "'";
-        return build(HttpStatus.BAD_REQUEST, message, request, null);
-    }
-
-    /** 405 - e.g. sending PATCH, or DELETE to /api/products without an id. */
-    @ExceptionHandler(HttpRequestMethodNotSupportedException.class)
-    public ResponseEntity<ErrorResponse> handleMethodNotAllowed(HttpRequestMethodNotSupportedException ex,
-                                                                HttpServletRequest request) {
-        return build(HttpStatus.METHOD_NOT_ALLOWED, ex.getMessage(), request, null);
-    }
-
-    /** 404 - a URL that no controller handles, e.g. /api/produts (typo). */
-    @ExceptionHandler(NoResourceFoundException.class)
-    public ResponseEntity<ErrorResponse> handleNoEndpoint(NoResourceFoundException ex,
-                                                          HttpServletRequest request) {
-        return build(HttpStatus.NOT_FOUND, "No endpoint found for " + request.getMethod()
-                + " " + request.getRequestURI(), request, null);
-    }
-
-    /**
-     * 500 - anything we did not expect (a bug, the database is down...).
-     * We log the full details for the developer, but send the client only a
-     * general message: stack traces can reveal internal details to attackers.
-     */
-    @ExceptionHandler(Exception.class)
-    public ResponseEntity<ErrorResponse> handleUnexpected(Exception ex, HttpServletRequest request) {
-        log.error("Unexpected error on {} {}", request.getMethod(), request.getRequestURI(), ex);
-        return build(HttpStatus.INTERNAL_SERVER_ERROR,
-                "Something went wrong on the server. Please try again later.", request, null);
-    }
-
-    // Builds the ErrorResponse and wraps it in a ResponseEntity with the status code.
-    private ResponseEntity<ErrorResponse> build(HttpStatus status, String message,
-                                                HttpServletRequest request,
-                                                Map<String, String> fieldErrors) {
-        ErrorResponse body = new ErrorResponse(
-                LocalDateTime.now(),
-                status.value(),              // e.g. 404
-                status.getReasonPhrase(),    // e.g. "Not Found"
-                message,
-                request.getRequestURI(),     // e.g. "/api/products/999"
+        return build(
+                HttpStatus.BAD_REQUEST,
+                "Validation failed",
+                request,
                 fieldErrors
         );
-        return ResponseEntity.status(status).body(body);
+    }
+
+    // ==========================================
+    // 6. INVALID JSON - 400
+    // ==========================================
+
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    public ResponseEntity<ErrorResponse> handleUnreadableJson(
+            HttpMessageNotReadableException ex,
+            HttpServletRequest request) {
+
+        return build(
+                HttpStatus.BAD_REQUEST,
+                "Request body is missing or is not valid JSON",
+                request,
+                null
+        );
+    }
+
+    // ==========================================
+    // 7. ARGUMENT TYPE MISMATCH - 400
+    // ==========================================
+
+    @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+    public ResponseEntity<ErrorResponse> handleTypeMismatch(
+            MethodArgumentTypeMismatchException ex,
+            HttpServletRequest request) {
+
+        String message =
+                "Invalid value '" + ex.getValue()
+                        + "' for parameter '"
+                        + ex.getName() + "'";
+
+        return build(
+                HttpStatus.BAD_REQUEST,
+                message,
+                request,
+                null
+        );
+    }
+
+    // ==========================================
+    // 8. METHOD NOT ALLOWED - 405
+    // ==========================================
+
+    @ExceptionHandler(HttpRequestMethodNotSupportedException.class)
+    public ResponseEntity<ErrorResponse> handleMethodNotAllowed(
+            HttpRequestMethodNotSupportedException ex,
+            HttpServletRequest request) {
+
+        return build(
+                HttpStatus.METHOD_NOT_ALLOWED,
+                ex.getMessage(),
+                request,
+                null
+        );
+    }
+
+    // ==========================================
+    // 9. ENDPOINT NOT FOUND - 404
+    // ==========================================
+
+    @ExceptionHandler(NoResourceFoundException.class)
+    public ResponseEntity<ErrorResponse> handleNoEndpoint(
+            NoResourceFoundException ex,
+            HttpServletRequest request) {
+
+        String message =
+                "No endpoint found for "
+                        + request.getMethod()
+                        + " "
+                        + request.getRequestURI();
+
+        return build(
+                HttpStatus.NOT_FOUND,
+                message,
+                request,
+                null
+        );
+    }
+
+    // ==========================================
+    // 10. RESPONSE STATUS EXCEPTION
+    // ==========================================
+
+    @ExceptionHandler(ResponseStatusException.class)
+    public ResponseEntity<ErrorResponse> handleResponseStatus(
+            ResponseStatusException ex,
+            HttpServletRequest request) {
+
+        HttpStatus status =
+                HttpStatus.resolve(
+                        ex.getStatusCode().value()
+                );
+
+        if (status == null) {
+            status = HttpStatus.INTERNAL_SERVER_ERROR;
+        }
+
+        String message;
+
+        // Hide internal server error details from clients.
+        if (status.is5xxServerError()) {
+
+            log.error(
+                    "Service error on {} {}",
+                    request.getMethod(),
+                    request.getRequestURI(),
+                    ex
+            );
+
+            message =
+                    "Something went wrong on the server. "
+                            + "Please try again later.";
+
+        } else {
+
+            message = ex.getReason() != null
+                    ? ex.getReason()
+                    : status.getReasonPhrase();
+        }
+
+        return build(
+                status,
+                message,
+                request,
+                null
+        );
+    }
+
+    // ==========================================
+    // 11. UNEXPECTED SERVER ERROR - 500
+    // ==========================================
+
+    @ExceptionHandler(Exception.class)
+    public ResponseEntity<ErrorResponse> handleUnexpected(
+            Exception ex,
+            HttpServletRequest request) {
+
+        log.error(
+                "Unexpected error on {} {}",
+                request.getMethod(),
+                request.getRequestURI(),
+                ex
+        );
+
+        return build(
+                HttpStatus.INTERNAL_SERVER_ERROR,
+                "Something went wrong on the server. "
+                        + "Please try again later.",
+                request,
+                null
+        );
+    }
+
+    // ==========================================
+    // 12. BUILD STRUCTURED ERROR RESPONSE
+    // ==========================================
+
+    private ResponseEntity<ErrorResponse> build(
+            HttpStatus status,
+            String message,
+            HttpServletRequest request,
+            Map<String, String> fieldErrors) {
+
+        ErrorResponse body = new ErrorResponse(
+                LocalDateTime.now(),
+                status.value(),
+                status.getReasonPhrase(),
+                message,
+                request.getRequestURI(),
+                fieldErrors
+        );
+
+        return ResponseEntity
+                .status(status)
+                .body(body);
     }
 }

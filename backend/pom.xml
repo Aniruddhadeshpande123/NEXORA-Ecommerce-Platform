@@ -99,6 +99,13 @@
             <scope>test</scope>
         </dependency>
 
+
+        <!-- Razorpay Payment Gateway SDK -->
+        <dependency>
+            <groupId>com.razorpay</groupId>
+            <artifactId>razorpay-java</artifactId>
+            <version>1.4.10</version>
+        </dependency>
     </dependencies>
 
     <!-- Maven Build Configuration -->

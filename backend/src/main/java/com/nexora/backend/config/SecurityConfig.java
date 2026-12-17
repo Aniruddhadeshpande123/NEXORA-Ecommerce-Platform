@@ -1,3 +1,4 @@
+
 package com.nexora.backend.config;
 
 import com.nexora.backend.security.JwtAuthenticationFilter;
@@ -96,6 +97,13 @@ public class SecurityConfig {
                         .requestMatchers(
                                 "/api/orders/**"
                         ).hasAnyRole("USER", "ADMIN")
+
+                        // NEW: Protect Razorpay payment endpoints
+                        .requestMatchers(
+                                HttpMethod.POST,
+                                "/api/payments/create-order",
+                                "/api/payments/verify"
+                        ).hasRole("USER")
 
                         // Block all other requests
                         .anyRequest().denyAll()

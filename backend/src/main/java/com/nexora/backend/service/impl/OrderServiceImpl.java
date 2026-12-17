@@ -1,5 +1,5 @@
-package com.nexora.backend.service.impl;
 
+package com.nexora.backend.service.impl;
 
 import com.nexora.backend.dto.OrderRequest;
 import com.nexora.backend.dto.OrderResponse;
@@ -10,12 +10,14 @@ import com.nexora.backend.entity.Order;
 import com.nexora.backend.entity.OrderItem;
 import com.nexora.backend.entity.OrderStatus;
 import com.nexora.backend.entity.PaymentMethod;
+import com.nexora.backend.entity.PaymentStatus;
 import com.nexora.backend.entity.Product;
 import com.nexora.backend.entity.User;
 
 import com.nexora.backend.repository.OrderRepository;
 import com.nexora.backend.repository.ProductRepository;
 import com.nexora.backend.repository.UserRepository;
+import com.nexora.backend.repository.PaymentRepository;
 
 import com.nexora.backend.service.OrderService;
 
@@ -35,6 +37,7 @@ public class OrderServiceImpl implements OrderService {
     private final OrderRepository orderRepository;
     private final ProductRepository productRepository;
     private final UserRepository userRepository;
+    private final PaymentRepository paymentRepository;
 
     private static final BigDecimal FREE_SHIPPING_FROM =
             new BigDecimal("999.00");
@@ -42,17 +45,23 @@ public class OrderServiceImpl implements OrderService {
     private static final BigDecimal SHIPPING_FEE =
             new BigDecimal("99.00");
 
+    // Constructor Dependency Injection
+
     public OrderServiceImpl(
             OrderRepository orderRepository,
             ProductRepository productRepository,
-            UserRepository userRepository
+            UserRepository userRepository,
+            PaymentRepository paymentRepository
     ) {
         this.orderRepository = orderRepository;
         this.productRepository = productRepository;
         this.userRepository = userRepository;
+        this.paymentRepository = paymentRepository;
     }
 
+    // ==========================================
     // 1. PLACE ORDER
+    // ==========================================
 
     @Override
     @Transactional
@@ -63,13 +72,13 @@ public class OrderServiceImpl implements OrderService {
 
         User user = findUser(email);
 
-        // Online payment will be integrated later.
-        if (request.paymentMethod()
-                != PaymentMethod.CASH_ON_DELIVERY) {
+        // Validate payment method.
+
+        if (request.paymentMethod() == null) {
 
             throw new ResponseStatusException(
                     HttpStatus.BAD_REQUEST,
-                    "Only Cash on Delivery is currently available"
+                    "Payment method is required"
             );
         }
 
@@ -88,24 +97,30 @@ public class OrderServiceImpl implements OrderService {
 
         BigDecimal subtotal = BigDecimal.ZERO;
 
-        // Merge duplicate products and lock in ID order.
+        // Merge duplicate products.
+
         Map<Long, Integer> quantities = new TreeMap<>();
 
         for (OrderItemRequest item : request.items()) {
 
             try {
+
                 quantities.merge(
                         item.productId(),
                         item.quantity(),
                         Math::addExact
                 );
+
             } catch (ArithmeticException e) {
+
                 throw new ResponseStatusException(
                         HttpStatus.BAD_REQUEST,
                         "Invalid product quantity"
                 );
             }
         }
+
+        // Validate products and available stock.
 
         for (Map.Entry<Long, Integer> entry
                 : quantities.entrySet()) {
@@ -122,9 +137,8 @@ public class OrderServiceImpl implements OrderService {
                             )
                     );
 
-            // Validate available stock.
-            if (quantity <= 0 ||
-                    product.getStock() < quantity) {
+            if (quantity <= 0
+                    || product.getStock() < quantity) {
 
                 throw new ResponseStatusException(
                         HttpStatus.CONFLICT,
@@ -133,12 +147,15 @@ public class OrderServiceImpl implements OrderService {
                 );
             }
 
-            // Always use the actual database price.
+            // Always use database price.
+
             BigDecimal unitPrice = product.getPrice();
 
             BigDecimal lineTotal = unitPrice.multiply(
                     BigDecimal.valueOf(quantity)
             );
+
+            // Create order item.
 
             OrderItem orderItem = new OrderItem();
 
@@ -154,13 +171,16 @@ public class OrderServiceImpl implements OrderService {
 
             subtotal = subtotal.add(lineTotal);
 
-            // Reduce available product stock.
+            // Reserve inventory.
+
             product.setStock(
                     product.getStock() - quantity
             );
 
             productRepository.save(product);
         }
+
+        // Calculate shipping fee.
 
         BigDecimal shippingFee =
                 subtotal.compareTo(FREE_SHIPPING_FROM) >= 0
@@ -180,7 +200,9 @@ public class OrderServiceImpl implements OrderService {
         return toResponse(savedOrder);
     }
 
+    // ==========================================
     // 2. CUSTOMER ORDER HISTORY
+    // ==========================================
 
     @Override
     @Transactional(readOnly = true)
@@ -195,7 +217,9 @@ public class OrderServiceImpl implements OrderService {
                 .toList();
     }
 
+    // ==========================================
     // 3. PARTICULAR CUSTOMER ORDER
+    // ==========================================
 
     @Override
     @Transactional(readOnly = true)
@@ -207,7 +231,10 @@ public class OrderServiceImpl implements OrderService {
         User user = findUser(email);
 
         Order order = orderRepository
-                .findByIdAndUserId(orderId, user.getId())
+                .findByIdAndUserId(
+                        orderId,
+                        user.getId()
+                )
                 .orElseThrow(() ->
                         new ResponseStatusException(
                                 HttpStatus.NOT_FOUND,
@@ -218,7 +245,9 @@ public class OrderServiceImpl implements OrderService {
         return toResponse(order);
     }
 
+    // ==========================================
     // 4. ADMIN - ALL ORDERS
+    // ==========================================
 
     @Override
     @Transactional(readOnly = true)
@@ -231,7 +260,9 @@ public class OrderServiceImpl implements OrderService {
                 .toList();
     }
 
+    // ==========================================
     // 5. ADMIN - UPDATE ORDER STATUS
+    // ==========================================
 
     @Override
     @Transactional
@@ -240,7 +271,8 @@ public class OrderServiceImpl implements OrderService {
             OrderStatus status
     ) {
 
-        Order order = orderRepository.findByIdForUpdate(orderId)
+        Order order = orderRepository
+                .findByIdForUpdate(orderId)
                 .orElseThrow(() ->
                         new ResponseStatusException(
                                 HttpStatus.NOT_FOUND,
@@ -253,6 +285,28 @@ public class OrderServiceImpl implements OrderService {
         if (current == status) {
             return toResponse(order);
         }
+
+        // Online payment safeguard.
+
+        if (order.getPaymentMethod()
+                != PaymentMethod.CASH_ON_DELIVERY) {
+
+            boolean paid =
+                    paymentRepository.existsByOrderIdAndStatus(
+                            order.getId(),
+                            PaymentStatus.PAID
+                    );
+
+            if (!paid) {
+
+                throw new ResponseStatusException(
+                        HttpStatus.CONFLICT,
+                        "Online payment must be verified first"
+                );
+            }
+        }
+
+        // Validate order status transition.
 
         boolean allowed = switch (current) {
 
@@ -275,6 +329,7 @@ public class OrderServiceImpl implements OrderService {
         };
 
         if (!allowed) {
+
             throw new ResponseStatusException(
                     HttpStatus.CONFLICT,
                     "Invalid order status transition"
@@ -288,10 +343,9 @@ public class OrderServiceImpl implements OrderService {
         );
     }
 
-    // 6. FIND AUTHENTICATED USER
-
-
-// CUSTOMER - CANCEL ORDER
+    // ==========================================
+    // 6. CUSTOMER - CANCEL ORDER
+    // ==========================================
 
     @Override
     @Transactional
@@ -302,7 +356,8 @@ public class OrderServiceImpl implements OrderService {
 
         User user = findUser(email);
 
-        // Verify ownership and lock the order.
+        // Verify ownership and lock order.
+
         Order order = orderRepository
                 .findByIdAndUserIdForUpdate(
                         orderId,
@@ -318,11 +373,13 @@ public class OrderServiceImpl implements OrderService {
         OrderStatus current = order.getStatus();
 
         // Prevent duplicate stock restoration.
+
         if (current == OrderStatus.CANCELLED) {
             return toResponse(order);
         }
 
-        // Cancellation is allowed only before shipping.
+        // Cancellation is allowed before shipping.
+
         if (current != OrderStatus.PENDING
                 && current != OrderStatus.CONFIRMED
                 && current != OrderStatus.PROCESSING) {
@@ -333,12 +390,51 @@ public class OrderServiceImpl implements OrderService {
             );
         }
 
+        // Protect online payment orders.
+
+        if (order.getPaymentMethod()
+                != PaymentMethod.CASH_ON_DELIVERY) {
+
+            boolean paid =
+                    paymentRepository.existsByOrderIdAndStatus(
+                            order.getId(),
+                            PaymentStatus.PAID
+                    );
+
+            if (paid) {
+
+                throw new ResponseStatusException(
+                        HttpStatus.CONFLICT,
+                        "Paid online order requires refund processing"
+                );
+            }
+
+            // A payment may still complete at Razorpay.
+
+            boolean paymentInitiated =
+                    !paymentRepository
+                            .findByOrderIdOrderByCreatedAtDesc(
+                                    order.getId()
+                            )
+                            .isEmpty();
+
+            if (paymentInitiated) {
+
+                throw new ResponseStatusException(
+                        HttpStatus.CONFLICT,
+                        "Payment initiated. Contact support for cancellation"
+                );
+            }
+        }
+
         // Collect quantities in product ID order.
+
         Map<Long, Integer> quantities = new TreeMap<>();
 
         for (OrderItem item : order.getItems()) {
 
             if (item.getProduct() == null) {
+
                 throw new ResponseStatusException(
                         HttpStatus.CONFLICT,
                         "Original product is unavailable"
@@ -353,6 +449,7 @@ public class OrderServiceImpl implements OrderService {
         }
 
         // Restore inventory.
+
         for (Map.Entry<Long, Integer> entry
                 : quantities.entrySet()) {
 
@@ -375,7 +472,8 @@ public class OrderServiceImpl implements OrderService {
             productRepository.save(product);
         }
 
-        // Mark the order as cancelled.
+        // Mark order as cancelled.
+
         order.setStatus(OrderStatus.CANCELLED);
 
         return toResponse(
@@ -383,8 +481,9 @@ public class OrderServiceImpl implements OrderService {
         );
     }
 
-
+    // ==========================================
     // 7. CONVERT ENTITY INTO RESPONSE DTO
+    // ==========================================
 
     private OrderResponse toResponse(Order order) {
 
@@ -413,7 +512,10 @@ public class OrderServiceImpl implements OrderService {
                 order.getUpdatedAt()
         );
     }
-// FIND AUTHENTICATED USER
+
+    // ==========================================
+    // 8. FIND AUTHENTICATED USER
+    // ==========================================
 
     private User findUser(String email) {
 
@@ -425,7 +527,10 @@ public class OrderServiceImpl implements OrderService {
                         )
                 );
     }
-    // 8. CONVERT ORDER ITEM INTO DTO
+
+    // ==========================================
+    // 9. CONVERT ORDER ITEM INTO DTO
+    // ==========================================
 
     private OrderItemResponse toItemResponse(
             OrderItem item

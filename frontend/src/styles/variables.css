@@ -1,49 +1,103 @@
-/*
-  variables.css – the NEXORA design system.
-  CSS custom properties ("variables") let us define each color, size and
-  shadow ONCE and reuse it everywhere with var(--name).
-  To change the whole look of the site, change the values here.
-*/
+
+/* NEXORA - Obsidian Aurora Design System */
+
 :root {
-  /* Brand colors */
-  --navy-900: #0a1033;   /* deepest navy: footer, hero card, headings */
-  --navy-800: #121a4a;
-  --navy-700: #1d2763;
-  --violet-600: #6d28d9; /* main accent: buttons, links, badges */
-  --violet-500: #7c3aed;
-  --violet-400: #a78bfa;
-  --violet-100: #ede9fe; /* soft violet backgrounds */
+  /* Signature brand identity */
+  --obsidian: #080b14;
+  --deep-space: #151b2d;
+  --aurora-mint: #00e5c3;
+  --cosmic-violet: #9b6dff;
+  --lunar-silver: #e8edf7;
+  --solar-amber: #ffb86b;
+
+  /* Brand gradients */
+  --gradient-aurora: linear-gradient(
+    135deg,
+    #00e5c3 0%,
+    #48b8e8 45%,
+    #9b6dff 100%
+  );
+
+  --gradient-dark: linear-gradient(
+    145deg,
+    #080b14,
+    #151b2d,
+    #24203e
+  );
+
+  --gradient-primary: linear-gradient(
+    120deg,
+    #5030b5,
+    #6941c6
+  );
+
+  /* Existing variables - backward compatibility */
+  --navy-900: #080b14;
+  --navy-800: #151b2d;
+  --navy-700: #28334c;
+
+  --violet-600: #5935b5;
+  --violet-500: #6941c6;
+  --violet-400: #9b6dff;
+  --violet-100: #eae3ff;
   --violet-50: #f6f3ff;
 
-  /* Neutrals */
+  /* Neutral surfaces */
   --white: #ffffff;
-  --gray-50: #f8f9fc;    /* page sections */
-  --gray-100: #f1f3f8;
-  --gray-200: #e4e7f0;   /* borders */
-  --gray-400: #9aa1b9;
-  --gray-600: #5b6178;   /* secondary text */
-  --gray-900: #14172b;   /* primary text */
+  --gray-50: #f5f7fb;
+  --gray-100: #edf0f6;
+  --gray-200: #dfe4ee;
+  --gray-400: #929db2;
+  --gray-600: #526078;
+  --gray-900: #151b2d;
 
-  /* Status colors */
-  --success: #059669;
+  /* Semantic colors */
+  --success: #047857;
   --danger: #dc2626;
+  --warning: #b45309;
   --star: #f5a524;
 
   /* Typography */
   --font-heading: 'Sora', system-ui, sans-serif;
   --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
 
-  /* Shape and depth */
+  /* Spacing system */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+
+  /* Shape */
   --radius-sm: 8px;
   --radius-md: 14px;
   --radius-lg: 22px;
+  --radius-xl: 30px;
   --radius-pill: 999px;
-  --shadow-sm: 0 1px 2px rgba(10, 16, 51, 0.06);
-  --shadow-md: 0 8px 24px rgba(10, 16, 51, 0.08);
-  --shadow-lg: 0 20px 50px rgba(10, 16, 51, 0.14);
+
+  /* Depth and shadows */
+  --shadow-sm: 0 2px 8px rgba(8, 11, 20, 0.06);
+  --shadow-md: 0 12px 32px rgba(8, 11, 20, 0.09);
+  --shadow-lg: 0 24px 60px rgba(8, 11, 20, 0.15);
+
+  --shadow-aurora:
+    0 0 24px rgba(0, 229, 195, 0.16),
+    0 0 48px rgba(155, 109, 255, 0.12);
+
+  /* Glass surfaces */
+  --glass-dark: rgba(21, 27, 45, 0.72);
+  --glass-light: rgba(255, 255, 255, 0.82);
+  --glass-border: rgba(255, 255, 255, 0.14);
+  --glass-blur: 18px;
 
   /* Layout */
   --container: 1240px;
   --nav-height: 72px;
+
+  /* Motion */
   --transition: 180ms ease;
+  --transition-smooth: 350ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-slow: 600ms cubic-bezier(0.22, 1, 0.36, 1);
 }

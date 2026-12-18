@@ -1,5 +1,5 @@
-/*
-  global.css – base styles that apply to the whole site:
+﻿/*
+  global.css ΓÇô base styles that apply to the whole site:
   a CSS reset, typography, the page container and shared button styles.
   Component-specific styles live next to each component instead.
 */
@@ -178,3 +178,192 @@ button {
     padding: 48px 0;
   }
 }
+
+
+/* ========================================
+   NEXORA - Obsidian Aurora Global Upgrade
+   ======================================== */
+
+body {
+  background: var(--gray-50);
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--aurora-mint);
+  color: var(--obsidian);
+}
+
+:focus-visible {
+  outline: 3px solid var(--violet-600);
+  outline-offset: 4px;
+}
+
+/* Premium shared buttons */
+
+.btn {
+  min-height: 44px;
+  transition:
+    background var(--transition-smooth),
+    color var(--transition-smooth),
+    transform var(--transition-smooth),
+    box-shadow var(--transition-smooth);
+}
+
+.btn-primary {
+  background: var(--gradient-primary);
+  color: var(--white);
+  box-shadow: 0 8px 22px rgba(89, 53, 181, 0.22);
+}
+
+.btn-primary:hover {
+  background: var(--violet-600);
+  box-shadow: 0 12px 28px rgba(89, 53, 181, 0.30);
+}
+
+.btn-dark {
+  background: var(--gradient-dark);
+}
+
+.btn-ghost {
+  background: var(--glass-light);
+  border: 1px solid var(--gray-200);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn:not(:disabled):hover {
+    transform: translateY(-2px);
+  }
+}
+
+.btn:not(:disabled):active {
+  transform: translateY(0);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Reusable signature gradient text */
+
+.aurora-text {
+  color: var(--aurora-mint);
+  background: var(--gradient-aurora);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Reusable glassmorphism surface */
+
+.aurora-glass {
+  background: var(--glass-dark);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  backdrop-filter: blur(var(--glass-blur));
+  box-shadow: var(--shadow-lg);
+}
+
+/* Reusable cinematic background */
+
+.aurora-surface {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(
+      ellipse at 15% 20%,
+      rgba(0, 229, 195, 0.12),
+      transparent 48%
+    ),
+    radial-gradient(
+      ellipse at 85% 70%,
+      rgba(155, 109, 255, 0.20),
+      transparent 50%
+    ),
+    var(--obsidian);
+  color: var(--lunar-silver);
+}
+
+.aurora-surface :is(h1, h2, h3, h4) {
+  color: var(--lunar-silver);
+}
+
+/* Reusable animation utilities */
+
+@keyframes nexora-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes nexora-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes nexora-aurora-shift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.animate-fade-up {
+  animation: nexora-fade-up 650ms ease both;
+}
+
+.animate-float {
+  animation: nexora-float 5s ease-in-out infinite;
+}
+
+/* Responsive section headings */
+
+@media (max-width: 600px) {
+  .section-head {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .section-title {
+    font-size: clamp(24px, 6vw, 30px);
+  }
+}
+
+/* Respect user accessibility preferences */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-fade-up,
+  .animate-float {
+    animation: none;
+  }
+
+  .btn {
+    transition: none;
+  }
+
+  .btn:not(:disabled):hover {
+    transform: none;
+  }
+}
+

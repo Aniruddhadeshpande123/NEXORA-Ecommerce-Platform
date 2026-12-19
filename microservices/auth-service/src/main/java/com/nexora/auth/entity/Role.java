@@ -9,4 +9,3 @@ public enum Role {
     USER,   // a normal customer
     ADMIN   // the shop owner: will manage products in the admin dashboard
 }
-

@@ -1,34 +1,68 @@
-import { Link, useNavigate } from "react-router-dom";
-import { useAuth } from "../../context/AuthContext";
+
+import { Link, useNavigate } from 'react-router-dom';
+import { FiUser, FiLogOut } from 'react-icons/fi';
+import { useAuth } from '../../context/AuthContext';
 
 export default function UserMenu() {
-  const { user, logout, isAdmin, isAuthenticated } = useAuth();
+  const {
+    user,
+    logout,
+    isAdmin,
+    isAuthenticated,
+  } = useAuth();
+
   const navigate = useNavigate();
 
-  // Handle logout
   const handleLogout = () => {
     logout();
-    navigate("/", { replace: true });
+    navigate('/', { replace: true });
   };
 
-  // Show Login and Register for unauthenticated users
   if (!isAuthenticated) {
     return (
-      <span className="user-menu">
-        <Link to="/login">Login</Link>
-        <Link to="/register">Register</Link>
-      </span>
+      <div className="user-menu">
+        <Link to="/login">
+          Login
+        </Link>
+
+        <Link to="/register">
+          Register
+        </Link>
+      </div>
     );
   }
 
-  // Show authenticated user details
   return (
-    <span className="user-menu">
-      <span>Hi, {user.name}</span>
+    <div className="user-menu">
 
-      {isAdmin && <Link to="/admin">Admin</Link>}
+      <FiUser aria-hidden="true" />
 
-      <button onClick={handleLogout}>Logout</button>
-    </span>
+      <span
+        className="user-menu__name"
+        title={user?.name}
+      >
+        Hi, {user?.name}
+      </span>
+
+      {isAdmin ? (
+        <Link to="/admin">
+          Admin
+        </Link>
+      ) : (
+        <Link to="/my-orders">
+          Orders
+        </Link>
+      )}
+
+      <button
+        type="button"
+        onClick={handleLogout}
+        aria-label="Logout"
+        title="Logout"
+      >
+        <FiLogOut aria-hidden="true" />
+      </button>
+
+    </div>
   );
 }

@@ -1,79 +1,198 @@
+
+/* =========================================
+   NEXORA - Pearl White Premium Product Cards
+   ========================================= */
+
 .product-card {
+  --card-pastel: #f1f4f8;
+  --card-accent: #475569;
+
+  position: relative;
   min-width: 0;
   display: flex;
   flex-direction: column;
+
   padding: 12px;
-  background: var(--white);
-  border: 1px solid var(--gray-200);
-  border-radius: var(--radius-lg);
-  transition: box-shadow var(--transition), transform var(--transition),
-    border-color var(--transition);
+  background: #ffffff;
+
+  border: 1px solid #e7e9ee;
+  border-radius: 24px;
+
+  box-shadow: 0 5px 18px rgba(15, 23, 42, 0.035);
+
+  transition:
+    transform 300ms ease,
+    box-shadow 300ms ease,
+    border-color 300ms ease;
 }
 
-.product-card:hover {
-  transform: translateY(-4px);
-  border-color: transparent;
-  box-shadow: var(--shadow-lg);
+/* Category-specific pastel colours */
+
+.product-card--smartphones {
+  --card-pastel: #f5e3e8;
+  --card-accent: #a34468;
 }
+
+.product-card--laptops {
+  --card-pastel: #e8e0f5;
+  --card-accent: #7355a3;
+}
+
+.product-card--audio {
+  --card-pastel: #dce9f9;
+  --card-accent: #3265a8;
+}
+
+.product-card--wearables {
+  --card-pastel: #dfede3;
+  --card-accent: #387d61;
+}
+
+.product-card--cameras {
+  --card-pastel: #fce5d8;
+  --card-accent: #a85b35;
+}
+
+.product-card--home-living {
+  --card-pastel: #f8ebcf;
+  --card-accent: #89651f;
+}
+
+/* Product showcase */
 
 .product-card__media {
   position: relative;
   display: block;
+  overflow: hidden;
+  isolation: isolate;
+
+  border-radius: 18px;
+  background: var(--card-pastel);
 }
 
-/* Gently zoom the image or icon when the card is hovered */
-.product-card:hover .product-image img,
-.product-card:hover .product-image__icon {
-  transform: scale(1.06);
+.product-card .product-image {
+  background: transparent;
+  border-radius: 18px;
 }
+
+.product-card .product-image img {
+  padding: 24px 16px;
+  mix-blend-mode: multiply;
+
+  transition: transform 450ms ease;
+}
+
+.product-card .product-image__icon {
+  color: var(--card-accent);
+}
+
+/* Soft glossy reflection */
+
+.product-card__media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.35),
+    transparent 55%
+  );
+
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Premium badge */
 
 .product-card__badge {
   position: absolute;
   top: 12px;
   left: 12px;
-  padding: 4px 10px;
-  border-radius: var(--radius-pill);
-  background: var(--navy-900);
-  color: var(--white);
-  font-size: 12px;
+  z-index: 2;
+
+  padding: 6px 11px;
+  border-radius: 999px;
+
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--card-accent);
+
+  font-size: 10px;
   font-weight: 700;
+
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
 }
+
+/* Explore product arrow */
+
+.product-card__explore {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  z-index: 2;
+
+  width: 32px;
+  height: 32px;
+
+  display: grid;
+  place-items: center;
+
+  background: rgba(255, 255, 255, 0.92);
+  color: #101828;
+  border-radius: 50%;
+
+  font-size: 17px;
+
+  transition:
+    background 250ms ease,
+    color 250ms ease,
+    transform 250ms ease;
+}
+
+/* Product information */
 
 .product-card__body {
   display: flex;
   flex-direction: column;
-  gap: 6px;
   flex: 1;
-  padding: 14px 6px 4px;
+  gap: 8px;
+
+  padding: 17px 6px 6px;
 }
 
 .product-card__brand {
-  font-size: 12px;
+  font-size: 10px;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--violet-600);
+
+  color: var(--card-accent);
 }
 
 .product-card__name {
   font-family: var(--font-heading);
   font-size: 16px;
-  font-weight: 600;
-  color: var(--navy-900);
-  line-height: 1.35;
+  font-weight: 700;
+  line-height: 1.4;
+
+  color: #101828;
+  overflow-wrap: anywhere;
+
+  transition: color 250ms ease;
 }
 
 .product-card__name:hover {
-  color: var(--violet-600);
+  color: var(--card-accent);
 }
 
-/* margin-top: auto pushes the price row to the bottom of the card,
-   so buttons line up even when product names have different lengths */
+/* Price section */
+
 .product-card__footer {
   display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 10px;
+  flex-direction: column;
+  align-items: stretch;
+
+  gap: 12px;
   margin-top: auto;
   padding-top: 10px;
 }
@@ -81,177 +200,219 @@
 .product-card__price {
   display: flex;
   flex-direction: column;
+  gap: 4px;
 }
 
 .product-card__price strong {
-  font-size: 19px;
-  color: var(--navy-900);
+  color: #101828;
+  font-size: 21px;
+  font-weight: 750;
 }
 
 .product-card__old {
   display: flex;
   flex-wrap: wrap;
-  column-gap: 6px;
+  align-items: center;
+  gap: 7px;
+
+  color: #64748b;
   font-size: 12px;
-  color: var(--gray-400);
 }
 
 .product-card__old em {
-  font-style: normal;
+  padding: 3px 7px;
+
+  background: #eaf5ed;
+  color: #26734d;
+  border-radius: 6px;
+
+  font-size: 10px;
   font-weight: 700;
-  color: var(--success);
+  font-style: normal;
 }
+
+/* Premium add-to-cart button */
 
 .product-card__add {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  height: 40px;
-  padding: 0 14px;
-  border-radius: var(--radius-pill);
-  background: var(--navy-900);
-  color: var(--white);
+  justify-content: center;
+
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+
+  border: none;
+  border-radius: 12px;
+
+  background: #101828;
+  color: #ffffff;
+
   font-size: 13px;
   font-weight: 600;
-  white-space: nowrap;
-  transition: background var(--transition);
+
+  cursor: pointer;
+
+  transition:
+    background 250ms ease,
+    transform 250ms ease,
+    box-shadow 250ms ease;
 }
 
-.product-card__add:hover:not(:disabled) {
-  background: var(--violet-600);
+.product-card__add svg {
+  flex-shrink: 0;
+  font-size: 16px;
 }
 
-.product-card__add.is-added {
-  background: var(--success);
+.product-card__add:active:not(:disabled) {
+  transform: scale(0.97);
 }
 
 .product-card__add:disabled {
-  background: var(--gray-200);
-  color: var(--gray-400);
+  background: #eef0f3;
+  color: #64748b;
   cursor: not-allowed;
 }
 
-/* On narrow cards, show only the icon in the button */
-@media (max-width: 480px) {
-  .product-card__add span {
-    display: none;
+.product-card__add.is-added {
+  background: #26734d;
+  color: #ffffff;
+
+  animation: nexora-cart-confirm 350ms ease;
+}
+
+@keyframes nexora-cart-confirm {
+  0%, 100% {
+    transform: scale(1);
   }
 
-  .product-card__add {
-    width: 40px;
-    padding: 0;
-    justify-content: center;
-    font-size: 17px;
+  50% {
+    transform: scale(1.025);
+  }
+}
+
+/* Subtle desktop hover animations */
+
+@media (hover: hover) and (pointer: fine) {
+  .product-card:hover {
+    transform: translateY(-5px);
+
+    border-color: var(--card-pastel);
+
+    box-shadow:
+      0 16px 35px rgba(15, 23, 42, 0.08);
+  }
+
+  .product-card:hover .product-image img {
+    transform: scale(1.06);
+  }
+
+  .product-card:hover .product-card__explore {
+    background: var(--card-accent);
+    color: #ffffff;
+    transform: translate(1px, -1px);
+  }
+
+  .product-card__add:hover:not(:disabled) {
+    background: var(--card-accent);
+
+    box-shadow:
+      0 5px 15px rgba(15, 23, 42, 0.12);
+  }
+}
+
+/* Keyboard accessibility */
+
+.product-card a:focus-visible,
+.product-card button:focus-visible {
+  outline: 3px solid var(--card-accent);
+  outline-offset: 3px;
+}
+
+.product-card__announcement {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 560px) {
+  .product-card {
+    padding: 8px;
+    border-radius: 18px;
+  }
+
+  .product-card__media,
+  .product-card .product-image {
+    border-radius: 13px;
+  }
+
+  .product-card .product-image img {
+    padding: 22px 8px 12px;
+  }
+
+  .product-card__body {
+    padding: 12px 3px 3px;
+    gap: 6px;
+  }
+
+  .product-card__name {
+    font-size: 13px;
   }
 
   .product-card__price strong {
     font-size: 16px;
   }
 
-  .product-card__name {
-    font-size: 14px;
+  .product-card__badge {
+    top: 7px;
+    left: 7px;
+    padding: 4px 7px;
+    font-size: 9px;
+  }
+
+  .product-card__explore {
+    width: 25px;
+    height: 25px;
+    bottom: 7px;
+    right: 7px;
+    font-size: 13px;
+  }
+
+  .product-card__add {
+    padding: 8px 5px;
+    font-size: 11px;
+    border-radius: 10px;
+  }
+
+  .product-card__old {
+    font-size: 10px;
   }
 }
 
-
-
-/* NEXORA Premium 3D Product Cards */
-
-.product-card {
-  position: relative;
-  background: linear-gradient(
-    145deg,
-    #ffffff,
-    #fafaff
-  );
-  border: 1px solid #e0e7ff;
-  border-radius: 20px;
-  box-shadow: 0 5px 20px rgba(49, 46, 129, 0.05);
-  transition:
-    transform 0.35s ease,
-    box-shadow 0.35s ease,
-    border-color 0.35s ease;
-}
-
-@media (hover: hover) {
-  .product-card:hover {
-    transform: perspective(1000px)
-      translateY(-9px)
-      rotateX(3deg);
-
-    border-color: #a78bfa;
-
-    box-shadow:
-      0 20px 40px rgba(79, 70, 229, 0.15),
-      0 0 18px rgba(139, 92, 246, 0.08);
-  }
-
-  .product-card:hover .product-image img {
-    transform: scale(1.08);
-  }
-}
-
-.product-card__badge {
-  background: linear-gradient(
-    135deg,
-    #7c3aed,
-    #4f46e5
-  );
-  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.25);
-}
-
-.product-card__brand {
-  color: #7c3aed;
-}
-
-.product-card__name {
-  font-weight: 700;
-}
-
-.product-card__price strong {
-  color: #312e81;
-}
-
-.product-card__add {
-  background: linear-gradient(
-    135deg,
-    #312e81,
-    #7c3aed
-  );
-  box-shadow: 0 4px 10px rgba(79, 70, 229, 0.2);
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
-}
-
-.product-card__add:hover:not(:disabled) {
-  transform: translateY(-2px);
-  background: linear-gradient(
-    135deg,
-    #7c3aed,
-    #4f46e5
-  );
-  box-shadow: 0 7px 18px rgba(124, 58, 237, 0.3);
-}
-
-.product-card__add.is-added {
-  background: var(--success);
-}
-
-.product-card__add:disabled {
-  background: var(--gray-200);
-  box-shadow: none;
-}
+/* Reduced-motion accessibility */
 
 @media (prefers-reduced-motion: reduce) {
   .product-card,
-  .product-card__add {
+  .product-card .product-image img,
+  .product-card__explore,
+  .product-card__add,
+  .product-card__name {
+    animation: none;
     transition: none;
   }
 
   .product-card:hover,
-  .product-card__add:hover:not(:disabled),
-  .product-card:hover .product-image img {
+  .product-card:hover .product-image img,
+  .product-card:hover .product-card__explore,
+  .product-card__add:active:not(:disabled) {
     transform: none;
   }
 }

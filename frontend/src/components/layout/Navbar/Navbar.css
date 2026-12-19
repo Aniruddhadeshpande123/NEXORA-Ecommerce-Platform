@@ -1,97 +1,213 @@
-/* position: sticky keeps the navbar at the top while the page scrolls */
+
+/* NEXORA - Obsidian Aurora Navigation */
+
 .navbar {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(255, 255, 255, 0.9);
-  backdrop-filter: saturate(180%) blur(14px); /* frosted-glass effect */
-  border-bottom: 1px solid var(--gray-200);
+  isolation: isolate;
+
+  background: rgba(8, 11, 20, 0.96);
+  color: var(--lunar-silver);
+
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  backdrop-filter: blur(24px) saturate(160%);
+
+  border-bottom: 1px solid rgba(155, 109, 255, 0.18);
+
+  transition:
+    background 350ms ease,
+    box-shadow 350ms ease;
+}
+
+.navbar--scrolled {
+  background: rgba(8, 11, 20, 0.86);
+
+  box-shadow:
+    0 12px 40px rgba(8, 11, 20, 0.22),
+    0 4px 20px rgba(0, 229, 195, 0.05);
 }
 
 .navbar__inner {
   display: flex;
   align-items: center;
-  gap: 28px;
-  height: var(--nav-height);
+  gap: 24px;
+  min-height: 84px;
 }
 
 .navbar__links {
   display: flex;
-  gap: 4px;
+  align-items: center;
+  gap: 8px;
 }
 
 .navbar__link {
-  padding: 8px 14px;
-  border-radius: var(--radius-pill);
-  font-weight: 600;
-  font-size: 15px;
-  color: var(--gray-600);
-  transition: color var(--transition), background var(--transition);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 16px;
+
+  color: #a9b5c9;
+  font-size: 14px;
+  font-weight: 650;
+
+  border-radius: 12px;
+  white-space: nowrap;
+
+  transition:
+    color 250ms ease,
+    background 250ms ease;
 }
 
-.navbar__link:hover {
-  color: var(--navy-900);
+.navbar__link::after {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  left: 16px;
+  right: 16px;
+  height: 2px;
+
+  background: var(--gradient-aurora);
+  border-radius: 4px;
+
+  transform: scaleX(0);
+  transition: transform 300ms ease;
 }
 
+.navbar__link:hover,
 .navbar__link.is-active {
-  color: var(--violet-600);
-  background: var(--violet-50);
+  color: var(--aurora-mint);
+  background: rgba(0, 229, 195, 0.07);
 }
+
+.navbar__link:hover::after,
+.navbar__link.is-active::after {
+  transform: scaleX(1);
+}
+
+/* Search layout */
 
 .navbar__search {
   flex: 1;
+  min-width: 0;
   max-width: 520px;
 }
+
+/* Account and shopping controls */
 
 .navbar__actions {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   margin-left: auto;
 }
 
-.navbar__cart {
+.navbar__account {
+  min-width: 0;
+}
+
+.navbar .user-menu {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--lunar-silver);
+}
+
+.navbar .user-menu a,
+.navbar .user-menu button {
+  color: var(--lunar-silver);
+  white-space: nowrap;
+  transition: color 250ms ease;
+}
+
+.navbar .user-menu a:hover,
+.navbar .user-menu button:hover {
+  color: var(--aurora-mint);
+}
+
+.navbar .user-menu__name {
+  max-width: 110px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Cart and menu buttons */
+
+.navbar__cart,
+.navbar__toggle {
   position: relative;
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+
+  color: var(--aurora-mint);
   font-size: 21px;
-  color: var(--navy-900);
-  transition: background var(--transition);
+
+  background: rgba(0, 229, 195, 0.07);
+  border: 1px solid rgba(0, 229, 195, 0.18);
+  border-radius: 15px;
+
+  transition:
+    transform 300ms ease,
+    background 300ms ease,
+    box-shadow 300ms ease;
 }
 
-.navbar__cart:hover {
-  background: var(--gray-100);
+@media (hover: hover) and (pointer: fine) {
+  .navbar__cart:hover,
+  .navbar__toggle:hover {
+    transform: translateY(-3px);
+    background: rgba(0, 229, 195, 0.14);
+    box-shadow: 0 0 24px rgba(0, 229, 195, 0.15);
+  }
 }
 
 .navbar__badge {
   position: absolute;
-  top: 2px;
-  right: 0;
-  min-width: 20px;
-  height: 20px;
-  padding: 0 6px;
+  top: -5px;
+  right: -5px;
+
+  min-width: 22px;
+  height: 22px;
+  padding: 0 5px;
+
+  display: grid;
+  place-items: center;
+
+  color: var(--obsidian);
+  background: var(--aurora-mint);
+  border: 2px solid var(--obsidian);
   border-radius: var(--radius-pill);
-  background: var(--violet-600);
-  color: var(--white);
-  font-size: 11px;
-  font-weight: 700;
-  line-height: 20px;
-  text-align: center;
-  border: 2px solid var(--white);
-  box-sizing: content-box;
+
+  font-size: 10px;
+  font-weight: 800;
+
+  animation: navbar-badge-pop 350ms ease both;
+}
+
+@keyframes navbar-badge-pop {
+  0% {
+    transform: scale(0.6);
+  }
+
+  60% {
+    transform: scale(1.2);
+  }
+
+  100% {
+    transform: scale(1);
+  }
 }
 
 .navbar__toggle {
   display: none;
-  width: 44px;
-  height: 44px;
-  place-items: center;
-  border-radius: 50%;
-  font-size: 22px;
-  color: var(--navy-900);
 }
 
 .navbar__mobile-search,
@@ -99,11 +215,53 @@
   display: none;
 }
 
-/* ---------- Tablet and phone layout ---------- */
-@media (max-width: 960px) {
+.navbar__drawer[hidden] {
+  display: none;
+}
+
+/* Signature animated lighting */
+
+.navbar__aurora {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  pointer-events: none;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #00e5c3,
+    #48b8e8,
+    #9b6dff,
+    transparent
+  );
+
+  background-size: 200% 100%;
+  animation: navbar-aurora-flow 7s linear infinite;
+}
+
+@keyframes navbar-aurora-flow {
+  0% {
+    background-position: 200% 0;
+  }
+
+  100% {
+    background-position: 0% 0;
+  }
+}
+
+.navbar :focus-visible {
+  outline: 2px solid var(--aurora-mint);
+  outline-offset: 4px;
+}
+
+/* Tablet and smaller laptop screens */
+
+@media (max-width: 1180px) {
   .navbar__links,
-  .navbar__search,
-  .navbar__auth {
+  .navbar__search {
     display: none;
   }
 
@@ -112,109 +270,196 @@
   }
 
   .navbar__inner {
-    height: 64px;
+    min-height: 72px;
+    gap: 16px;
   }
 
   .navbar__mobile-search {
     display: block;
-    padding-bottom: 12px;
+    padding-bottom: 14px;
   }
 
-  .navbar__drawer {
+  .navbar__drawer:not([hidden]) {
     display: block;
-    border-top: 1px solid var(--gray-200);
-    background: var(--white);
-    box-shadow: var(--shadow-md);
+    background: var(--deep-space);
+    border-top: 1px solid rgba(155, 109, 255, 0.15);
+
+    animation: navbar-drawer-enter 250ms ease both;
   }
 
   .navbar__drawer-inner {
     display: flex;
     flex-direction: column;
-    gap: 4px;
-    padding-top: 12px;
-    padding-bottom: 20px;
-  }
-
-  .navbar__drawer-inner .navbar__link {
-    padding: 12px 14px;
-    border-radius: var(--radius-sm);
+    gap: 8px;
+    padding-top: 16px;
+    padding-bottom: 22px;
   }
 
   .navbar__drawer-actions {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    margin-top: 10px;
+    padding: 14px 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .navbar__drawer-actions .user-menu {
+    flex-wrap: wrap;
   }
 }
 
+@keyframes navbar-drawer-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
 
-/* NEXORA Premium Navbar Upgrade */
-
-.navbar {
-  background: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(22px) saturate(180%);
-  border-bottom: 1px solid rgba(139, 92, 246, 0.15);
-  box-shadow: 0 5px 25px rgba(49, 46, 129, 0.07);
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.navbar__link {
-  transition: all 0.3s ease;
-}
-
-.navbar__link:hover {
-  color: #7c3aed;
-  background: #f5f3ff;
-}
-
-.navbar__link.is-active {
-  color: #ffffff;
-  background: linear-gradient(
-    135deg,
-    #7c3aed,
-    #4f46e5
-  );
-  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.25);
-}
-
-.navbar__cart {
-  background: #f5f3ff;
-  color: #4f46e5;
-  transition:
-    transform 0.3s ease,
-    background 0.3s ease;
-}
-
-.navbar__cart:hover {
-  transform: translateY(-3px);
-  background: #ede9fe;
-}
-
-.navbar__badge {
-  background: linear-gradient(
-    135deg,
-    #a855f7,
-    #4f46e5
-  );
-}
+/* Phone screens */
 
 @media (max-width: 600px) {
   .navbar__inner {
-    gap: 10px;
+    min-height: 66px;
+    gap: 8px;
+  }
+
+  .navbar__account {
+    display: none;
   }
 
   .navbar__actions {
-    gap: 5px;
+    gap: 8px;
+  }
+
+  .navbar__cart,
+  .navbar__toggle {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
   }
 }
 
+/* Accessibility */
+
 @media (prefers-reduced-motion: reduce) {
-  .navbar__cart,
-  .navbar__link {
-    transition: none;
+  .navbar,
+  .navbar *,
+  .navbar *::after {
+    animation: none !important;
+    transition: none !important;
   }
 
-  .navbar__cart:hover {
+  .navbar__cart:hover,
+  .navbar__toggle:hover {
+    transform: none;
+  }
+}
+
+/* ========================================
+   NEXORA - Pearl White Premium Navigation
+   ======================================== */
+
+.navbar {
+  background: rgba(255, 255, 255, 0.94);
+  color: #101828;
+  border-bottom: 1px solid #e2e8f0;
+
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+}
+
+.navbar--scrolled {
+  background: rgba(255, 255, 255, 0.90);
+  box-shadow: 0 8px 30px rgba(15, 23, 42, 0.07);
+}
+
+.navbar__link {
+  color: #475569;
+}
+
+.navbar__link:hover,
+.navbar__link.is-active {
+  color: #1d4ed8;
+  background: #eff6ff;
+}
+
+.navbar__link::after {
+  background: #2563eb;
+}
+
+/* Account controls */
+
+.navbar .user-menu,
+.navbar .user-menu a,
+.navbar .user-menu button {
+  color: #101828;
+}
+
+.navbar .user-menu a:hover,
+.navbar .user-menu button:hover {
+  color: #2563eb;
+}
+
+/* Shopping cart and mobile menu */
+
+.navbar__cart,
+.navbar__toggle {
+  color: #101828;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .navbar__cart:hover,
+  .navbar__toggle:hover {
+    color: #2563eb;
+    background: #eff6ff;
+    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.10);
+    transform: translateY(-2px);
+  }
+}
+
+/* Cart item counter */
+
+.navbar__badge {
+  color: #ffffff;
+  background: #2563eb;
+  border: 2px solid #ffffff;
+}
+
+/* Remove excessive neon lighting */
+
+.navbar__aurora {
+  display: none;
+  animation: none;
+}
+
+/* Mobile navigation drawer */
+
+@media (max-width: 1180px) {
+  .navbar__drawer:not([hidden]) {
+    background: #ffffff;
+    border-top: 1px solid #e2e8f0;
+  }
+
+  .navbar__drawer-actions {
+    border-top: 1px solid #e2e8f0;
+  }
+}
+
+/* Keyboard accessibility */
+
+.navbar :focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar__cart:hover,
+  .navbar__toggle:hover {
     transform: none;
   }
 }

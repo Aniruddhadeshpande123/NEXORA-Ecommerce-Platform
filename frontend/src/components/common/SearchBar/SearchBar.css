@@ -1,28 +1,38 @@
+
+/* NEXORA - Aurora Search Experience */
+
 .search {
   position: relative;
   display: flex;
   align-items: center;
   width: 100%;
-  height: 46px;
-  background: var(--gray-100);
-  border: 1px solid transparent;
-  border-radius: var(--radius-pill);
-  transition: border-color var(--transition), background var(--transition),
-    box-shadow var(--transition);
+  min-width: 0;
+  height: 50px;
+
+  background: rgba(21, 27, 45, 0.95);
+  border: 1px solid rgba(155, 109, 255, 0.25);
+  border-radius: 16px;
+
+  transition:
+    border-color 300ms ease,
+    box-shadow 300ms ease,
+    background 300ms ease;
 }
 
-/* :focus-within applies when the input inside the form has focus */
 .search:focus-within {
-  background: var(--white);
-  border-color: var(--violet-400);
-  box-shadow: 0 0 0 4px var(--violet-100);
+  background: #1b2337;
+  border-color: var(--aurora-mint);
+
+  box-shadow:
+    0 0 0 3px rgba(0, 229, 195, 0.08),
+    0 0 24px rgba(0, 229, 195, 0.08);
 }
 
 .search__icon {
   position: absolute;
-  left: 18px;
-  color: var(--gray-400);
-  font-size: 18px;
+  left: 16px;
+  color: var(--aurora-mint);
+  font-size: 19px;
   pointer-events: none;
 }
 
@@ -30,29 +40,161 @@
   flex: 1;
   min-width: 0;
   height: 100%;
-  padding: 0 12px 0 48px;
-  border: none;
+  padding: 0 8px 0 46px;
+
   background: transparent;
+  border: none;
   outline: none;
-  font-size: 15px;
+
+  color: var(--lunar-silver);
+  font-family: var(--font-body);
+  font-size: 14px;
 }
 
 .search__input::placeholder {
-  color: var(--gray-400);
+  color: #a9b5c9;
+}
+
+.search__input:focus-visible {
+  outline: none;
+}
+
+.search__input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+}
+
+.search__clear {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 44px;
+  flex-shrink: 0;
+
+  background: transparent;
+  color: #a9b5c9;
+  font-size: 17px;
+}
+
+.search__clear:hover {
+  color: var(--aurora-mint);
 }
 
 .search__button {
-  height: 36px;
-  margin-right: 5px;
-  padding: 0 18px;
-  border-radius: var(--radius-pill);
-  background: var(--navy-900);
-  color: var(--white);
-  font-weight: 600;
-  font-size: 14px;
-  transition: background var(--transition);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  height: 44px;
+  margin-right: 3px;
+  padding: 0 16px;
+  flex-shrink: 0;
+
+  color: var(--obsidian);
+  background: linear-gradient(
+    135deg,
+    #00e5c3,
+    #69e4da
+  );
+
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 750;
+
+  transition:
+    box-shadow 300ms ease,
+    background 300ms ease;
+}
+
+.search__button svg {
+  transition: transform 250ms ease;
 }
 
 .search__button:hover {
-  background: var(--violet-600);
+  background: #69e4da;
+  box-shadow: 0 0 18px rgba(0, 229, 195, 0.25);
+}
+
+.search__button:hover svg {
+  transform: translateX(3px);
+}
+
+@media (max-width: 480px) {
+  .search__input {
+    font-size: 13px;
+    padding-left: 38px;
+  }
+
+  .search__icon {
+    left: 12px;
+    font-size: 16px;
+  }
+
+  .search__button {
+    padding: 0 12px;
+  }
+
+  .search__button svg {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .search,
+  .search__button,
+  .search__button svg {
+    transition: none;
+  }
+
+  .search__button:hover svg {
+    transform: none;
+  }
+}
+
+
+/* Pearl White - Premium Search Experience */
+
+.search {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+}
+
+.search:focus-within {
+  background: #ffffff;
+  border-color: #2563eb;
+
+  box-shadow:
+    0 0 0 3px rgba(37, 99, 235, 0.08);
+}
+
+.search__icon {
+  color: #64748b;
+}
+
+.search__input {
+  color: #101828;
+}
+
+.search__input::placeholder {
+  color: #64748b;
+}
+
+.search__clear {
+  color: #64748b;
+}
+
+.search__clear:hover {
+  color: #2563eb;
+}
+
+.search__button {
+  color: #ffffff;
+  background: #101828;
+  border-radius: 11px;
+}
+
+.search__button:hover {
+  background: #334155;
+  box-shadow: none;
 }

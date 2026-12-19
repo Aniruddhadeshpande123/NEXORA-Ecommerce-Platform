@@ -1,46 +1,73 @@
-// SearchBar.jsx – a search box that sends the user to the products page
-// with their search term in the URL, e.g. /products?search=headphones
-//
-// Keeping the search term in the URL (instead of only in state) means the
-// results page can be refreshed, bookmarked or shared and still work.
+
 import { useEffect, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { FiSearch } from 'react-icons/fi';
+import { FiSearch, FiX, FiArrowRight } from 'react-icons/fi';
+
 import './SearchBar.css';
 
 function SearchBar({ className = '' }) {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
 
-  // "Controlled input": React state holds the text, and the input shows it.
-  const [term, setTerm] = useState(searchParams.get('search') || '');
+  const [term, setTerm] = useState(
+    searchParams.get('search') || ''
+  );
 
-  // If the URL changes (for example the user clicks a category link),
-  // update the text in the box to match.
   useEffect(() => {
     setTerm(searchParams.get('search') || '');
   }, [searchParams]);
 
   function handleSubmit(event) {
-    event.preventDefault(); // stop the browser from reloading the page
+    event.preventDefault();
+
     const trimmed = term.trim();
-    navigate(trimmed ? `/products?search=${encodeURIComponent(trimmed)}` : '/products');
+
+    navigate(
+      trimmed
+        ? `/products?search=${encodeURIComponent(trimmed)}`
+        : '/products'
+    );
   }
 
   return (
-    <form className={`search ${className}`} onSubmit={handleSubmit} role="search">
-      <FiSearch className="search__icon" aria-hidden="true" />
+    <form
+      className={`search ${className}`}
+      onSubmit={handleSubmit}
+      role="search"
+    >
+      <FiSearch
+        className="search__icon"
+        aria-hidden="true"
+      />
+
       <input
         type="search"
         className="search__input"
-        placeholder="Search phones, laptops, audio…"
+        placeholder="Discover your next upgrade..."
         value={term}
-        onChange={(e) => setTerm(e.target.value)}
+        onChange={(event) => setTerm(event.target.value)}
         aria-label="Search products"
       />
-      <button type="submit" className="search__button">
-        Search
+
+      {term && (
+        <button
+          type="button"
+          className="search__clear"
+          onClick={() => setTerm('')}
+          aria-label="Clear search"
+        >
+          <FiX aria-hidden="true" />
+        </button>
+      )}
+
+      <button
+        type="submit"
+        className="search__button"
+      >
+        <span>Search</span>
+        <FiArrowRight aria-hidden="true" />
       </button>
+
     </form>
   );
 }

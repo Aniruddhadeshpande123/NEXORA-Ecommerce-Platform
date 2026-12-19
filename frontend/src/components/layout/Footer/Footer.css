@@ -315,3 +315,107 @@
     transform: none;
   }
 }
+
+
+/* ========================================
+   NEXORA - Pearl White Footer Refinement
+   ======================================== */
+
+.footer {
+  background: linear-gradient(
+    135deg,
+    #ffffff 0%,
+    #f8fafc 45%,
+    #eef2f7 100%
+  );
+
+  border-top: 1px solid #e2e8f0;
+
+  box-shadow:
+    0 -8px 32px rgba(15, 23, 42, 0.025);
+
+  color: #475569;
+}
+
+/* Glossy benefit cards */
+
+.footer .footer__benefit {
+  background: linear-gradient(
+    145deg,
+    #ffffff,
+    #f1f5f9
+  );
+
+  border: 1px solid #e2e8f0;
+
+  box-shadow:
+    0 4px 16px rgba(15, 23, 42, 0.04),
+    inset 0 1px 0 #ffffff;
+}
+
+.footer .footer__benefit-icon,
+.footer .footer__payment-icon {
+  background: linear-gradient(
+    145deg,
+    #ffffff,
+    #e3edf9
+  );
+
+  color: #2563eb;
+
+  border: 1px solid #dce6f2;
+}
+
+/* Restore comfortable section spacing */
+
+.footer .footer__benefits {
+  padding-top: 36px;
+  padding-bottom: 36px;
+}
+
+.footer .footer__grid {
+  padding-top: 48px;
+  padding-bottom: 44px;
+}
+
+/* Consistent premium typography */
+
+.footer h4 {
+  color: #101828;
+  font-weight: 700;
+}
+
+.footer .footer__column a {
+  color: #475569;
+}
+
+.footer .footer__column a:hover {
+  color: #2563eb;
+}
+
+.footer .footer__tagline {
+  color: #101828;
+}
+
+/* Refined copyright section */
+
+.footer .footer__bottom {
+  border-top: 1px solid #dce3ec;
+  padding-top: 22px;
+  padding-bottom: 24px;
+  color: #64748b;
+}
+
+/* Mobile spacing */
+
+@media (max-width: 600px) {
+  .footer .footer__benefits {
+    padding-top: 24px;
+    padding-bottom: 24px;
+  }
+
+  .footer .footer__grid {
+    padding-top: 30px;
+    padding-bottom: 30px;
+  }
+}

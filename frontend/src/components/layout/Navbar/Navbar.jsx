@@ -66,7 +66,7 @@ function Navbar() {
     >
       <div className="container navbar__inner">
 
-        <Logo light />
+       <Logo />
 
         <nav className="navbar__links" aria-label="Main">
           {NAV_LINKS.map((link) => (

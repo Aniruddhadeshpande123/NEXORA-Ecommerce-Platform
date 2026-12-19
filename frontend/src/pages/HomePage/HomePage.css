@@ -1,75 +1,113 @@
 
-/* NEXORA Premium Homepage */
+/* ======================================
+   NEXORA - Pearl White Luxury Homepage
+   ====================================== */
+
+/* Category section */
+
+.home__categories {
+  position: relative;
+
+  background: #f8fafc;
+
+  padding-top: 60px;
+  padding-bottom: 60px;
+}
+
+/* Featured products section */
 
 .home__featured {
   position: relative;
-  background: linear-gradient(
-    135deg,
-    #f8fafc 0%,
-    #ede9fe 50%,
-    #ecfeff 100%
-  );
-  border-top: 1px solid rgba(139, 92, 246, 0.12);
-}
 
-.home__error {
-  padding: 24px;
-  border-radius: 16px;
-  background: #fef2f2;
-  color: #dc2626;
-  border: 1px solid #fecaca;
+  background: linear-gradient(
+    145deg,
+    #ffffff 0%,
+    #f4f6f8 55%,
+    #eef2f6 100%
+  );
+
+  border-top: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
+
+  padding-top: 64px;
+  padding-bottom: 72px;
 }
 
 /* Premium section headings */
 
-.section-head {
+.home__categories .section-head,
+.home__featured .section-head {
   margin-bottom: 32px;
 }
 
-.section-head .eyebrow {
-  color: #7c3aed;
+.home__categories .eyebrow,
+.home__featured .eyebrow {
+  color: #64748b;
+
+  font-size: 11px;
   font-weight: 700;
-  letter-spacing: 3px;
+  letter-spacing: 2.5px;
   text-transform: uppercase;
 }
 
-.section-head .section-title {
+.home__categories .section-title,
+.home__featured .section-title {
+  color: #101828;
+
+  background: none;
+  -webkit-text-fill-color: currentColor;
+
+  font-size: clamp(26px, 3vw, 36px);
   font-weight: 800;
-  letter-spacing: -1px;
-  color: #111827;
-  background: linear-gradient(
-    110deg,
-    #111827,
-    #6d28d9,
-    #0891b2
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  letter-spacing: -1.2px;
+  line-height: 1.2;
+
+  margin-top: 7px;
 }
 
-.section-head .section-link {
-  color: #6d28d9;
+/* Elegant section links */
+
+.home__categories .section-link,
+.home__featured .section-link {
+  color: #2563eb;
+
+  font-size: 13px;
   font-weight: 600;
-  transition: color 0.3s ease,
-              transform 0.3s ease;
+
+  transition:
+    color 250ms ease,
+    transform 250ms ease;
 }
 
-.section-head .section-link:hover {
-  color: #0891b2;
-  transform: translateX(4px);
+.home__categories .section-link:hover,
+.home__featured .section-link:hover {
+  color: #101828;
+  transform: translateX(3px);
 }
 
-/* Entrance animation */
+/* Error message */
 
-.section > .container {
-  animation: nexoraFadeUp 0.65s ease both;
+.home__error {
+  padding: 24px;
+
+  border: 1px solid #fecaca;
+  border-radius: 16px;
+
+  background: #fef2f2;
+  color: #b91c1c;
 }
 
-@keyframes nexoraFadeUp {
+/* Lightweight entrance animation */
+
+.home__categories > .container,
+.home__featured > .container {
+  animation: pearl-section-enter 550ms ease both;
+}
+
+@keyframes pearl-section-enter {
   from {
     opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(10px);
   }
 
   to {
@@ -78,24 +116,51 @@
   }
 }
 
-/* Smooth scrolling */
+/* Mobile layout */
 
-html {
-  scroll-behavior: smooth;
+@media (max-width: 600px) {
+  .home__categories {
+    padding-top: 36px;
+    padding-bottom: 36px;
+  }
+
+  .home__featured {
+    padding-top: 40px;
+    padding-bottom: 44px;
+  }
+
+  .home__categories .section-head,
+  .home__featured .section-head {
+    margin-bottom: 22px;
+  }
+
+  .home__categories .section-title,
+  .home__featured .section-title {
+    font-size: 25px;
+    letter-spacing: -0.8px;
+  }
+
+  .home__categories .section-link,
+  .home__featured .section-link {
+    font-size: 11px;
+  }
 }
 
 /* Accessibility */
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  .section > .container {
+  .home__categories > .container,
+  .home__featured > .container {
     animation: none;
   }
 
-  .section-head .section-link {
+  .home__categories .section-link,
+  .home__featured .section-link {
     transition: none;
+  }
+
+  .home__categories .section-link:hover,
+  .home__featured .section-link:hover {
+    transform: none;
   }
 }

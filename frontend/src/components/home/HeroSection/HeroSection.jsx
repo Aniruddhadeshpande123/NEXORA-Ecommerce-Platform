@@ -1,12 +1,4 @@
-
-import {
-  Component,
-  lazy,
-  Suspense,
-  useEffect,
-  useState
-} from 'react';
-
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 
 import {
@@ -14,129 +6,95 @@ import {
   FiTruck,
   FiShield,
   FiPackage,
-  FiZap,
-  FiMousePointer,
-  FiSmartphone
+  FiSmartphone,
+  FiHeadphones,
+  FiWatch,
 } from 'react-icons/fi';
 
 import './HeroSection.css';
 
-// Load the heavy 3D module separately
-const AuroraScene = lazy(
-  () => import('./scene/AuroraScene')
-);
+const SHOWCASE = [
+  {
+    name: 'iPhone 16 Pro Max',
+    brand: 'APPLE',
+    category: 'smartphones',
+    image: '/images/products/smartphones/iphone-16-pro-max.avif',
+    description: 'Precision meets performance.',
+    icon: FiSmartphone,
+  },
+  {
+    name: 'Sony WH-1000XM5',
+    brand: 'SONY',
+    category: 'audio',
+    image: '/images/products/audio/sony-wh-1000xm5.jpg',
+    description: 'Experience exceptional sound.',
+    icon: FiHeadphones,
+  },
+  {
+    name: 'Apple Watch Ultra 2',
+    brand: 'APPLE',
+    category: 'wearables',
+    image: '/images/products/wearables/apple-watch-ultra-2.jpg',
+    description: 'Engineered for every adventure.',
+    icon: FiWatch,
+  },
+];
 
 const PERKS = [
   {
     icon: FiTruck,
     title: 'Free delivery',
-    text: 'On orders of ₹999 or more'
+    description: 'On orders above ₹999',
   },
   {
     icon: FiShield,
     title: 'Protected accounts',
-    text: 'Secure customer authentication'
+    description: 'Secure authentication',
   },
   {
     icon: FiPackage,
     title: 'Order tracking',
-    text: 'Track your order status'
-  }
+    description: 'Track your purchases',
+  },
 ];
 
-// Lightweight fallback for unsupported devices
-function SceneFallback({ loading = false }) {
-  return (
-    <div className="hero__fallback">
-      <div className="hero__fallback-orbit" />
-
-      <FiSmartphone
-        className="hero__fallback-phone"
-        aria-hidden="true"
-      />
-
-      <span>
-        {loading
-          ? 'Loading Aurora Experience...'
-          : 'The Aurora Experience'}
-      </span>
-    </div>
-  );
-}
-
-// Prevent a 3D rendering error from breaking the homepage
-class SceneErrorBoundary extends Component {
-  constructor(props) {
-    super(props);
-    this.state = { failed: false };
-  }
-
-  static getDerivedStateFromError() {
-    return { failed: true };
-  }
-
-  render() {
-    if (this.state.failed) {
-      return <SceneFallback />;
-    }
-
-    return this.props.children;
-  }
-}
-
-// Respect the user's reduced-motion preference
-function useReducedMotion() {
-  const [reduced, setReduced] = useState(() =>
-    window.matchMedia(
-      '(prefers-reduced-motion: reduce)'
-    ).matches
-  );
-
-  useEffect(() => {
-    const query = window.matchMedia(
-      '(prefers-reduced-motion: reduce)'
-    );
-
-    const update = (event) => {
-      setReduced(event.matches);
-    };
-
-    query.addEventListener('change', update);
-
-    return () => {
-      query.removeEventListener('change', update);
-    };
-  }, []);
-
-  return reduced;
-}
-
 function HeroSection() {
-  const reducedMotion = useReducedMotion();
+  const [active, setActive] = useState(0);
+  const [imageFailed, setImageFailed] = useState(false);
+
+  const product = SHOWCASE[active];
+  const ProductIcon = product.icon;
+
+  function selectProduct(index) {
+    if (index !== active) {
+      setImageFailed(false);
+      setActive(index);
+    }
+  }
 
   return (
     <section className="hero">
       <div className="container">
 
-        <div className="hero__banner">
+       <div
+  className={`hero__banner hero__banner--${product.category}`}
+>
 
-          {/* Left content section */}
           <div className="hero__content">
 
-            <span className="hero__tag">
-              <FiZap />
-              THE AURORA EXPERIENCE
+            <span className="hero__eyebrow">
+              THE NEXORA COLLECTION
             </span>
 
             <h1 className="hero__title">
               Technology.
-              <span>Reimagined.</span>
+              <span>Beautifully refined.</span>
             </h1>
 
-            <p className="hero__text">
-              Discover technology in a whole new
-              dimension. Explore premium smartphones,
-              laptops, audio, wearables and more.
+            <p className="hero__description">
+              Discover exceptional technology,
+              timeless design and premium products
+              crafted for your everyday life.
             </p>
 
             <div className="hero__actions">
@@ -150,10 +108,10 @@ function HeroSection() {
               </Link>
 
               <Link
-                to="/products?category=audio"
+                to={`/products?category=${product.category}`}
                 className="hero__secondary"
               >
-                Discover Audio
+                Discover More
               </Link>
 
             </div>
@@ -162,88 +120,120 @@ function HeroSection() {
 
               <div>
                 <strong>36+</strong>
-                <small>Products</small>
+                <span>Products</span>
               </div>
 
               <div>
                 <strong>6</strong>
-                <small>Categories</small>
+                <span>Categories</span>
               </div>
 
               <div>
                 <strong>COD + Online</strong>
-                <small>Payment options</small>
+                <span>Payment options</span>
               </div>
 
             </div>
 
           </div>
 
-          {/* Integrated 3D showcase */}
-          <div className="hero__visual">
+          <div className="hero__showcase">
 
-            <div className="hero__scene">
+            <div
+              className="hero__product"
+              key={product.name}
+            >
+              <span className="hero__brand">
+                {product.brand}
+              </span>
 
-              {reducedMotion ? (
-                <SceneFallback />
-              ) : (
-                <SceneErrorBoundary>
-                  <Suspense
-                    fallback={
-                      <SceneFallback loading />
+             <div className="hero__image-stage">
+
+  <span className="hero__live-label">
+    <span className="hero__live-dot" />
+    Featured collection
+  </span>
+
+                {imageFailed ? (
+                  <ProductIcon
+                    className="hero__image-fallback"
+                    aria-hidden="true"
+                  />
+                ) : (
+                  <img
+                    src={product.image}
+                    alt={product.name}
+                    className="hero__product-image"
+                    onError={() => setImageFailed(true)}
+                    fetchPriority="high"
+                  />
+                )}
+
+              </div>
+
+              <div className="hero__product-info">
+                <h2>{product.name}</h2>
+                <p>{product.description}</p>
+              </div>
+
+            </div>
+
+            <div
+              className="hero__selectors"
+              aria-label="Featured products"
+            >
+              {SHOWCASE.map((item, index) => {
+                const Icon = item.icon;
+
+                return (
+                  <button
+                    key={item.name}
+                    type="button"
+                    className={
+                      `hero__selector ${
+                        active === index
+                          ? 'is-active'
+                          : ''
+                      }`
                     }
+                    onClick={() => selectProduct(index)}
+                    aria-label={item.name}
+                    aria-pressed={active === index}
+                    title={item.name}
                   >
-                    <AuroraScene />
-                  </Suspense>
-                </SceneErrorBoundary>
-              )}
-
+                    <Icon />
+                  </button>
+                );
+              })}
             </div>
-
-            <div className="hero__scene-label">
-              <span className="hero__status-dot" />
-              AURORA SERIES
-            </div>
-
-            <div className="hero__scene-caption">
-              <small>NEXORA DESIGN LAB</small>
-              <strong>Beyond Ordinary.</strong>
-
-              {!reducedMotion && (
-                <span className="hero__interaction">
-                  <FiMousePointer />
-                  Move your pointer to explore
-                </span>
-              )}
-            </div>
-
-            <span className="hero__scene-index">
-              01 / EXPERIENCE
-            </span>
 
           </div>
 
         </div>
 
-        {/* Customer benefits */}
-        <ul className="hero__perks">
+        <div className="hero__perks">
 
-          {PERKS.map(({ icon: Icon, title, text }) => (
-            <li key={title}>
+          {PERKS.map((perk) => {
+            const Icon = perk.icon;
 
-              <span className="hero__perk-icon">
-                <Icon aria-hidden="true" />
-              </span>
+            return (
+              <div
+                className="hero__perk"
+                key={perk.title}
+              >
+                <span className="hero__perk-icon">
+                  <Icon />
+                </span>
 
-              <div>
-                <strong>{title}</strong>
-                <span>{text}</span>
+                <div>
+                  <h3>{perk.title}</h3>
+                  <p>{perk.description}</p>
+                </div>
               </div>
+            );
+          })}
 
-            </li>
-          ))}
-
-        </ul>
+        </div>
 
       </div>
     </section>

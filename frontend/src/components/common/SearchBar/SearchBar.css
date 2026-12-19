@@ -150,3 +150,51 @@
     transform: none;
   }
 }
+
+
+/* Pearl White - Premium Search Experience */
+
+.search {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+}
+
+.search:focus-within {
+  background: #ffffff;
+  border-color: #2563eb;
+
+  box-shadow:
+    0 0 0 3px rgba(37, 99, 235, 0.08);
+}
+
+.search__icon {
+  color: #64748b;
+}
+
+.search__input {
+  color: #101828;
+}
+
+.search__input::placeholder {
+  color: #64748b;
+}
+
+.search__clear {
+  color: #64748b;
+}
+
+.search__clear:hover {
+  color: #2563eb;
+}
+
+.search__button {
+  color: #ffffff;
+  background: #101828;
+  border-radius: 11px;
+}
+
+.search__button:hover {
+  background: #334155;
+  box-shadow: none;
+}

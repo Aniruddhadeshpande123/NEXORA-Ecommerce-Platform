@@ -1,133 +1,86 @@
-
-/* ========================================
-   NEXORA - OBSIDIAN AURORA HERO
-======================================== */
+/* NEXORA - Pearl White Product Showcase */
 
 .hero {
-  padding-top: 28px;
+  padding: 28px 0 24px;
 }
 
-/* Main cinematic banner */
+/* Premium glossy white banner */
 
 .hero__banner {
   position: relative;
-  isolation: isolate;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: 1.05fr 1fr;
   align-items: center;
-  gap: 24px;
-  min-height: 580px;
-  padding: 48px;
-  overflow: hidden;
-  border-radius: 30px;
-  border: 1px solid rgba(94, 234, 212, 0.14);
-  background: #080b14;
-  color: #ffffff;
-  box-shadow: 0 24px 60px rgba(8, 11, 20, 0.2);
-}
+  gap: 32px;
 
-.hero__banner::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
+  min-height: 560px;
+  padding: 52px;
 
   background:
-    radial-gradient(
-      ellipse at 0% 100%,
-      rgba(0, 229, 195, 0.12),
-      transparent 50%
-    ),
-    radial-gradient(
-      ellipse at 45% 0%,
-      rgba(139, 92, 246, 0.13),
-      transparent 50%
+    linear-gradient(
+      125deg,
+      #ffffff 0%,
+      #f8fafc 42%,
+      #e9eef5 75%,
+      #ffffff 100%
     );
+
+  border: 1px solid #e2e8f0;
+  border-radius: 30px;
+  overflow: hidden;
+
+  box-shadow:
+    0 20px 50px rgba(15, 23, 42, 0.06),
+    inset 0 1px 0 #ffffff;
 }
 
-.hero__banner::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 10%;
-  right: 10%;
-  height: 1px;
-
-  background: linear-gradient(
-    90deg,
-    transparent,
-    #00e5c3,
-    #9b6dff,
-    transparent
-  );
-
-  pointer-events: none;
-}
-
-/* Hero content */
+/* Left content */
 
 .hero__content {
   position: relative;
-  z-index: 2;
   min-width: 0;
-  animation: auroraEntrance 0.8s ease both;
+  animation: hero-enter 700ms ease both;
 }
 
-.hero__tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 9px 14px;
-  border-radius: 50px;
-  border: 1px solid rgba(0, 229, 195, 0.25);
-  background: rgba(0, 229, 195, 0.06);
-  color: #5eead4;
+.hero__eyebrow {
+  display: inline-block;
+  margin-bottom: 24px;
+
+  color: #2563eb;
   font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1.5px;
+  font-weight: 750;
+  letter-spacing: 0.18em;
 }
 
 .hero__title {
-  margin: 25px 0 22px;
-  color: #f8fafc;
-  font-size: clamp(36px, 4.7vw, 72px);
-  font-weight: 900;
-  line-height: 1.08;
-  letter-spacing: -0.055em;
+  font-size: clamp(34px, 4.2vw, 64px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+  color: #101828;
   overflow-wrap: anywhere;
 }
 
 .hero__title span {
   display: block;
-
-  background: linear-gradient(
-    100deg,
-    #00e5c3,
-    #67e8f9,
-    #a78bfa
-  );
-
-  background-size: 200% 200%;
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
-  animation: auroraGradient 7s ease infinite;
+  color: #2563eb;
+  margin-top: 6px;
 }
 
-.hero__text {
-  max-width: 460px;
-  color: #a9b5c9;
+.hero__description {
+  max-width: 440px;
+  margin-top: 24px;
+
   font-size: 16px;
-  line-height: 1.85;
+  line-height: 1.8;
+  color: #64748b;
 }
 
-/* Premium action buttons */
+/* Premium buttons */
 
 .hero__actions {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
   gap: 12px;
   margin-top: 30px;
 }
@@ -138,286 +91,235 @@
   align-items: center;
   justify-content: center;
   gap: 10px;
-  min-height: 48px;
-  padding: 13px 20px;
+
+  min-height: 50px;
+  padding: 0 22px;
+
   border-radius: 12px;
   font-size: 13px;
   font-weight: 700;
-  text-decoration: none;
 
   transition:
-    transform 0.25s ease,
-    background 0.25s ease,
-    box-shadow 0.25s ease;
+    background 250ms ease,
+    transform 250ms ease,
+    box-shadow 250ms ease;
 }
 
 .hero__primary {
-  color: #080b14;
-
-  background: linear-gradient(
-    120deg,
-    #00e5c3,
-    #67e8f9
-  );
-
-  border: 1px solid transparent;
-  box-shadow: 0 8px 25px rgba(0, 229, 195, 0.18);
+  background: #101828;
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
 }
 
 .hero__primary:hover {
-  color: #080b14;
-  transform: translateY(-3px);
-  box-shadow: 0 12px 30px rgba(0, 229, 195, 0.3);
+  background: #334155;
+  transform: translateY(-2px);
 }
 
 .hero__secondary {
-  color: #e2e8f0;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: #ffffff;
+  color: #101828;
+  border: 1px solid #dbe2ea;
 }
 
 .hero__secondary:hover {
-  color: #ffffff;
-  background: rgba(155, 109, 255, 0.15);
-  transform: translateY(-3px);
+  background: #eff6ff;
+  color: #2563eb;
 }
 
-.hero__primary:focus-visible,
-.hero__secondary:focus-visible {
-  outline: 2px solid #67e8f9;
-  outline-offset: 4px;
-}
-
-/* Catalog statistics */
+/* Statistics */
 
 .hero__stats {
   display: flex;
   flex-wrap: wrap;
   gap: 26px;
-  margin-top: 38px;
-  padding-top: 25px;
-  border-top: 1px solid rgba(148, 163, 184, 0.14);
+
+  margin-top: 36px;
+  padding-top: 26px;
+  border-top: 1px solid #e2e8f0;
 }
 
-.hero__stats div {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-
-.hero__stats strong {
-  color: #5eead4;
-  font-size: 21px;
-  font-weight: 800;
-}
-
-.hero__stats small {
-  color: #94a3b8;
-  font-size: 11px;
-}
-
-/* Integrated WebGL showcase */
-
-.hero__visual {
-  position: relative;
-  min-width: 0;
-  height: 500px;
-  overflow: hidden;
-  border-radius: 24px;
-  background: #080b14;
-}
-
-.hero__scene {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-/* Override the original fixed scene height */
-
-.hero__scene > div {
-  width: 100% !important;
-  height: 100% !important;
-}
-
-.hero__scene canvas {
-  display: block;
-  outline: none;
-}
-
-.hero__scene-label {
-  position: absolute;
-  top: 18px;
-  left: 18px;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: #5eead4;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 2px;
-  pointer-events: none;
-}
-
-.hero__status-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #00e5c3;
-  box-shadow: 0 0 12px #00e5c3;
-  animation: auroraPulse 2s ease infinite;
-}
-
-.hero__scene-caption {
-  position: absolute;
-  bottom: 20px;
-  left: 18px;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  pointer-events: none;
-}
-
-.hero__scene-caption small {
-  color: #a78bfa;
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 2px;
-}
-
-.hero__scene-caption strong {
-  color: #f8fafc;
-  font-size: 20px;
-  font-weight: 700;
-}
-
-.hero__interaction {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  color: #94a3b8;
-  font-size: 10px;
-}
-
-.hero__scene-index {
-  position: absolute;
-  right: 18px;
-  bottom: 20px;
-  color: #94a3b8;
-  font-size: 9px;
-  letter-spacing: 1px;
-  pointer-events: none;
-}
-
-/* Lightweight fallback */
-
-.hero__fallback {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 28px;
-  width: 100%;
-  height: 100%;
-  background: radial-gradient(
-    ellipse,
-    rgba(0, 229, 195, 0.08),
-    #080b14 70%
-  );
-}
-
-.hero__fallback-phone {
-  position: relative;
-  color: #5eead4;
-  font-size: 150px;
-  filter: drop-shadow(
-    0 0 25px rgba(0, 229, 195, 0.25)
-  );
-}
-
-.hero__fallback-orbit {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 65%;
-  max-width: 280px;
-  aspect-ratio: 1;
-  border: 1px solid rgba(155, 109, 255, 0.5);
-  border-radius: 50%;
-  transform: translate(-50%, -60%) rotate(-25deg);
-}
-
-.hero__fallback span {
-  color: #94a3b8;
-  font-size: 12px;
-}
-
-/* Customer benefits */
-
-.hero__perks {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-  margin-top: 24px;
-  padding: 0;
-  list-style: none;
-}
-
-.hero__perks li {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 20px;
-  border: 1px solid #e2e8f0;
-  border-radius: 18px;
-  background: #ffffff;
-  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
-
-  transition:
-    transform 0.25s ease,
-    border-color 0.25s ease;
-}
-
-.hero__perks li:hover {
-  transform: translateY(-4px);
-  border-color: #14b8a6;
-}
-
-.hero__perks div {
+.hero__stats > div {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  color: #64748b;
-  font-size: 12px;
 }
 
-.hero__perks strong {
-  color: #0f172a;
-  font-size: 14px;
+.hero__stats strong {
+  font-size: 20px;
+  font-weight: 800;
+  color: #101828;
+}
+
+.hero__stats span {
+  font-size: 11px;
+  color: #64748b;
+}
+
+/* Right product showcase */
+
+.hero__showcase {
+  min-width: 0;
+  position: relative;
+  text-align: center;
+}
+
+.hero__product {
+  animation: hero-enter 650ms ease both;
+}
+
+.hero__brand {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.22em;
+  color: #64748b;
+}
+
+/* Clean product photography */
+
+.hero__image-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+
+  height: 340px;
+  padding: 20px;
+}
+
+.hero__product-image {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  max-width: 360px;
+
+  object-fit: contain;
+  mix-blend-mode: multiply;
+
+  filter: drop-shadow(
+    0 18px 18px rgba(15, 23, 42, 0.12)
+  );
+
+  animation: hero-product-enter 900ms ease both;
+}
+
+.hero__image-fallback {
+  width: 110px;
+  height: 110px;
+  color: #94a3b8;
+}
+
+/* Product information */
+
+.hero__product-info h2 {
+  font-size: 23px;
+  font-weight: 750;
+  color: #101828;
+  letter-spacing: -0.03em;
+}
+
+.hero__product-info p {
+  margin-top: 6px;
+  font-size: 13px;
+  color: #64748b;
+}
+
+/* Minimal product selection */
+
+.hero__selectors {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.hero__selector {
+  display: grid;
+  place-items: center;
+
+  width: 46px;
+  height: 46px;
+
+  background: rgba(255, 255, 255, 0.8);
+  color: #64748b;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+
+  font-size: 19px;
+
+  transition:
+    background 250ms ease,
+    color 250ms ease,
+    border-color 250ms ease,
+    transform 250ms ease;
+}
+
+.hero__selector:hover {
+  transform: translateY(-2px);
+  color: #2563eb;
+}
+
+.hero__selector.is-active {
+  background: #101828;
+  color: #ffffff;
+  border-color: #101828;
+}
+
+/* Benefits section */
+
+.hero__perks {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.hero__perk {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px;
+
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
 }
 
 .hero__perk-icon {
   display: grid;
   place-items: center;
   flex-shrink: 0;
-  width: 48px;
-  height: 48px;
-  border-radius: 14px;
-  background: #080b14;
-  color: #5eead4;
-  font-size: 22px;
+
+  width: 44px;
+  height: 44px;
+
+  background: #eff6ff;
+  color: #2563eb;
+  border-radius: 12px;
+  font-size: 20px;
 }
 
-/* Animations */
+.hero__perk h3 {
+  font-size: 13px;
+  font-weight: 750;
+  color: #101828;
+}
 
-@keyframes auroraEntrance {
+.hero__perk p {
+  margin-top: 4px;
+  font-size: 11px;
+  color: #64748b;
+}
+
+/* Elegant entrance animations */
+
+@keyframes hero-enter {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(14px);
   }
 
   to {
@@ -426,23 +328,15 @@
   }
 }
 
-@keyframes auroraGradient {
-  0%, 100% {
-    background-position: 0% 50%;
+@keyframes hero-product-enter {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
   }
 
-  50% {
-    background-position: 100% 50%;
-  }
-}
-
-@keyframes auroraPulse {
-  0%, 100% {
+  to {
     opacity: 1;
-  }
-
-  50% {
-    opacity: 0.4;
+    transform: translateY(0) scale(1);
   }
 }
 
@@ -452,22 +346,17 @@
   .hero__banner {
     grid-template-columns: 1fr;
     padding: 36px;
-    gap: 20px;
+    gap: 36px;
   }
 
-  .hero__visual {
+  .hero__showcase {
     width: 100%;
-    max-width: 650px;
-    height: 480px;
+    max-width: 520px;
     margin: 0 auto;
   }
 
-  .hero__title {
-    font-size: clamp(42px, 7vw, 68px);
-  }
-
-  .hero__perks li {
-    padding: 15px;
+  .hero__image-stage {
+    height: 320px;
   }
 }
 
@@ -479,29 +368,21 @@
   }
 
   .hero__banner {
-    min-height: 0;
     padding: 24px 18px;
     border-radius: 22px;
-    gap: 18px;
+    gap: 28px;
   }
 
   .hero__title {
-    font-size: clamp(30px, 8vw, 46px);
-    margin: 20px 0 16px;
+    font-size: clamp(30px, 8vw, 42px);
   }
 
-  .hero__tag {
-    font-size: 9px;
-    letter-spacing: 0.8px;
-  }
-
-  .hero__text {
+  .hero__description {
     font-size: 14px;
   }
 
   .hero__actions {
-    gap: 10px;
-    margin-top: 24px;
+    flex-direction: column;
   }
 
   .hero__primary,
@@ -511,35 +392,19 @@
 
   .hero__stats {
     gap: 18px;
-    margin-top: 25px;
   }
 
   .hero__stats strong {
     font-size: 17px;
   }
 
-  .hero__visual {
-    height: 360px;
-    border-radius: 18px;
+  .hero__image-stage {
+    height: 260px;
+    padding: 12px;
   }
 
-  .hero__scene-label {
-    top: 12px;
-    left: 12px;
-    font-size: 9px;
-  }
-
-  .hero__scene-caption {
-    bottom: 12px;
-    left: 12px;
-  }
-
-  .hero__scene-caption strong {
-    font-size: 15px;
-  }
-
-  .hero__scene-index {
-    display: none;
+  .hero__product-info h2 {
+    font-size: 20px;
   }
 
   .hero__perks {
@@ -548,30 +413,298 @@
   }
 }
 
-@media (pointer: coarse) {
-  .hero__interaction {
-    display: none;
-  }
-}
-
 /* Accessibility */
 
 @media (prefers-reduced-motion: reduce) {
   .hero__content,
-  .hero__title span,
-  .hero__status-dot {
+  .hero__product,
+  .hero__product-image {
     animation: none;
   }
 
   .hero__primary,
   .hero__secondary,
-  .hero__perks li {
+  .hero__selector {
     transition: none;
   }
 
   .hero__primary:hover,
-  .hero__secondary:hover,
-  .hero__perks li:hover {
+  .hero__selector:hover {
     transform: none;
+  }
+}
+
+
+/* ========================================
+   NEXORA - Dynamic Pearl Colour Experience
+   ======================================== */
+
+.hero__banner {
+  --hero-accent: #a34468;
+  --hero-pastel: #f5e3e8;
+  --hero-light: #fff7fa;
+
+  background: #ffffff;
+  isolation: isolate;
+}
+
+/* Dynamic product colour themes */
+
+.hero__banner--smartphones {
+  --hero-accent: #a34468;
+  --hero-pastel: #f5e3e8;
+  --hero-light: #fff7fa;
+}
+
+.hero__banner--audio {
+  --hero-accent: #3265a8;
+  --hero-pastel: #dce9f9;
+  --hero-light: #f5f9ff;
+}
+
+.hero__banner--wearables {
+  --hero-accent: #387d61;
+  --hero-pastel: #dfede3;
+  --hero-light: #f5fcf7;
+}
+
+/* Soft coloured background lighting */
+
+.hero__banner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  background: var(--hero-light);
+  transition: background-color 800ms ease;
+  pointer-events: none;
+}
+
+.hero__title span,
+.hero__eyebrow {
+  color: var(--hero-accent);
+  transition: color 600ms ease;
+}
+
+/* Premium pastel product stage */
+
+.hero__image-stage {
+  position: relative;
+  isolation: isolate;
+  border-radius: 26px;
+  background: var(--hero-pastel);
+  overflow: hidden;
+
+  transition: background-color 700ms ease;
+}
+
+/* Glossy reflection */
+
+.hero__image-stage::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.65),
+    transparent 65%
+  );
+
+  pointer-events: none;
+}
+
+/* Gentle floating product */
+
+.hero__product-image {
+  position: relative;
+  z-index: 1;
+
+  max-width: 310px;
+
+  mix-blend-mode: multiply;
+  filter: none;
+
+  animation:
+    hero-product-enter 800ms ease both,
+    nexora-soft-float 6s ease-in-out 800ms infinite;
+}
+
+@keyframes nexora-soft-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+/* Floating featured product label */
+
+.hero__live-label {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 3;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  padding: 9px 12px;
+
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--hero-accent);
+
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 999px;
+
+  font-size: 10px;
+  font-weight: 700;
+
+  backdrop-filter: blur(12px);
+
+  box-shadow:
+    0 6px 20px rgba(15, 23, 42, 0.06);
+
+  animation: hero-enter 800ms ease both;
+}
+
+/* Small decorative status indicator */
+
+.hero__live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+
+  background: var(--hero-accent);
+
+  animation: nexora-soft-pulse 3s ease-in-out infinite;
+}
+
+@keyframes nexora-soft-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.45;
+  }
+}
+
+/* Product selector colour transition */
+
+.hero__selector.is-active {
+  background: var(--hero-accent);
+  border-color: var(--hero-accent);
+  color: #ffffff;
+}
+
+.hero__brand {
+  color: var(--hero-accent);
+  margin-bottom: 12px;
+}
+
+.hero__product-info {
+  margin-top: 18px;
+}
+
+/* Premium hover effects */
+
+@media (hover: hover) and (pointer: fine) {
+  .hero__primary:hover {
+    background: var(--hero-accent);
+  }
+
+  .hero__perk {
+    transition:
+      transform 250ms ease,
+      box-shadow 250ms ease;
+  }
+
+  .hero__perk:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+      0 12px 28px rgba(15, 23, 42, 0.08);
+  }
+}
+
+/* Mobile adjustments */
+
+@media (max-width: 600px) {
+  .hero__image-stage {
+    border-radius: 20px;
+    padding-top: 40px;
+  }
+
+  .hero__live-label {
+    top: 10px;
+    right: 10px;
+    font-size: 9px;
+  }
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__product-image,
+  .hero__live-label,
+  .hero__live-dot {
+    animation: none;
+  }
+
+  .hero__banner::before,
+  .hero__image-stage,
+  .hero__title span,
+  .hero__eyebrow,
+  .hero__perk {
+    transition: none;
+  }
+
+  .hero__perk:hover {
+    transform: none;
+  }
+}
+
+/* Premium showcase refinements */
+
+.hero__product-image {
+  max-width: 380px;
+}
+
+.hero__image-stage {
+  padding: 24px 12px 12px;
+}
+
+/* Compact tablet layout */
+
+@media (min-width: 851px) and (max-width: 1000px) {
+  .hero__banner {
+    grid-template-columns: 1.05fr 1fr;
+    padding: 28px;
+    gap: 24px;
+    min-height: 480px;
+  }
+
+  .hero__title {
+    font-size: 38px;
+  }
+
+  .hero__showcase {
+    max-width: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero__image-stage {
+    padding: 40px 12px 12px;
+  }
+
+  .hero__product-image {
+    max-width: 280px;
   }
 }

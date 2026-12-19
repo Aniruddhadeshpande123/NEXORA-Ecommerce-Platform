@@ -1,57 +1,317 @@
+
+/* ========================================
+   NEXORA - Pearl White Luxury Footer
+   ======================================== */
+
 .footer {
-  margin-top: 40px;
-  background: var(--navy-900);
-  color: rgba(255, 255, 255, 0.7);
+  margin-top: 0;
+
+  background: #ffffff;
+  color: #475569;
+
+  border-top: 1px solid #e2e8f0;
+
   font-size: 14px;
 }
 
-/* CSS Grid: 4 columns on desktop, the first one wider */
+/* Shopping benefits */
+
+.footer__benefits {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+
+  padding-top: 36px;
+  padding-bottom: 36px;
+
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.footer__benefit {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  padding: 18px;
+
+  background: #f8fafc;
+
+  border: 1px solid #e7ebf0;
+  border-radius: 18px;
+
+  transition:
+    transform 250ms ease,
+    box-shadow 250ms ease;
+}
+
+.footer__benefit-icon {
+  display: grid;
+  place-items: center;
+
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+
+  background: #eaf1fc;
+  color: #3265a8;
+
+  border-radius: 14px;
+  font-size: 22px;
+}
+
+.footer__benefit strong {
+  display: block;
+
+  color: #101828;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.footer__benefit p {
+  margin: 4px 0 0;
+
+  color: #64748b;
+  font-size: 11px;
+}
+
+/* Main footer layout */
+
 .footer__grid {
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr 1fr;
+
+  grid-template-columns:
+    1.7fr 1fr 1fr 1.2fr;
+
   gap: 40px;
-  padding-top: 64px;
+
+  padding-top: 56px;
   padding-bottom: 48px;
 }
 
+.footer__brand {
+  min-width: 0;
+}
+
 .footer__brand p {
-  max-width: 320px;
-  margin-top: 16px;
+  max-width: 290px;
+
+  margin-top: 20px;
+  margin-bottom: 16px;
+
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.footer__tagline {
+  display: block;
+
+  color: #101828;
+
+  font-family: var(--font-heading);
+  font-size: 15px;
+  font-weight: 700;
+
+  line-height: 1.5;
+}
+
+.footer__discover {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  margin-top: 18px;
+
+  color: #2563eb;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Navigation columns */
+
+.footer__column {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  min-width: 0;
+  gap: 12px;
 }
 
 .footer h4 {
-  color: var(--white);
-  font-size: 15px;
-  margin-bottom: 14px;
+  margin-bottom: 7px;
+
+  color: #101828;
+  font-size: 14px;
+  font-weight: 700;
 }
 
-.footer__grid > div:not(.footer__brand) {
+.footer__column a {
+  color: #64748b;
+  font-size: 13px;
+
+  transition:
+    color 250ms ease,
+    transform 250ms ease;
+}
+
+.footer__column a:hover {
+  color: #2563eb;
+  transform: translateX(3px);
+}
+
+.footer__discover:hover {
+  color: #101828;
+}
+
+/* Payment options */
+
+.footer__payment {
   display: flex;
-  flex-direction: column;
-  gap: 10px;
+  align-items: center;
+  gap: 9px;
+
+  color: #475569;
+  font-size: 12px;
 }
 
-.footer a:hover {
-  color: var(--white);
+.footer__payment-icon {
+  display: grid;
+  place-items: center;
+
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+
+  background: #f1f5f9;
+  color: #3265a8;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 9px;
+
+  font-size: 17px;
 }
+
+.footer__test-mode {
+  display: inline-block;
+
+  padding: 6px 10px;
+
+  background: #fef3c7;
+  color: #92400e;
+
+  border-radius: 7px;
+
+  font-size: 10px;
+  font-weight: 600;
+}
+
+/* Copyright section */
 
 .footer__bottom {
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  gap: 12px;
   flex-wrap: wrap;
-  padding-top: 20px;
+
+  gap: 12px;
+
+  padding-top: 24px;
   padding-bottom: 28px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  font-size: 13px;
+
+  border-top: 1px solid #e2e8f0;
+
+  color: #64748b;
+  font-size: 12px;
 }
 
-@media (max-width: 860px) {
+/* Gentle hover animation */
+
+@media (hover: hover) and (pointer: fine) {
+  .footer__benefit:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+      0 10px 24px rgba(15, 23, 42, 0.05);
+  }
+}
+
+/* Keyboard accessibility */
+
+.footer a:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+/* Tablet layout */
+
+@media (max-width: 1000px) {
   .footer__grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 32px;
+  }
+
+  .footer__benefits {
+    gap: 12px;
+  }
+
+  .footer__benefit {
+    padding: 14px;
+    gap: 10px;
+  }
+}
+
+/* Mobile layout */
+
+@media (max-width: 600px) {
+  .footer__benefits {
+    grid-template-columns: 1fr;
+
+    padding-top: 24px;
+    padding-bottom: 24px;
+
+    gap: 10px;
+  }
+
+  .footer__grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 28px 18px;
+
+    padding-top: 32px;
+    padding-bottom: 32px;
   }
 
   .footer__brand {
-    grid-column: 1 / -1; /* brand block spans the full width */
+    grid-column: 1 / -1;
+  }
+
+  .footer__column:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .footer__bottom {
+    flex-direction: column;
+    align-items: flex-start;
+
+    font-size: 11px;
+  }
+}
+
+/* Reduced-motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .footer__benefit,
+  .footer__column a {
+    transition: none;
+  }
+
+  .footer__benefit:hover,
+  .footer__column a:hover {
+    transform: none;
   }
 }

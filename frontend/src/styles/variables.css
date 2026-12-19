@@ -1,67 +1,89 @@
-
-/* NEXORA - Obsidian Aurora Design System */
+/* NEXORA - Pearl White Luxury Design System */
 
 :root {
   /* Signature brand identity */
-  --obsidian: #080b14;
-  --deep-space: #151b2d;
-  --aurora-mint: #00e5c3;
-  --cosmic-violet: #9b6dff;
-  --lunar-silver: #e8edf7;
-  --solar-amber: #ffb86b;
 
-  /* Brand gradients */
+  --pearl-white: #f8fafc;
+  --pure-white: #ffffff;
+  --silver-shine: #e2e8f0;
+  --midnight-black: #101828;
+  --premium-blue: #2563eb;
+  --slate-grey: #64748b;
+
+  /* Legacy brand variables - compatibility */
+
+  --obsidian: #101828;
+  --deep-space: #1e293b;
+  --aurora-mint: #2563eb;
+  --cosmic-violet: #3b82f6;
+  --lunar-silver: #e2e8f0;
+  --solar-amber: #f59e0b;
+
+  /* Premium gradients */
+
+  --gradient-pearl: linear-gradient(
+    135deg,
+    #ffffff 0%,
+    #f8fafc 45%,
+    #e9eef5 75%,
+    #ffffff 100%
+  );
+
   --gradient-aurora: linear-gradient(
     135deg,
-    #00e5c3 0%,
-    #48b8e8 45%,
-    #9b6dff 100%
+    #1d4ed8,
+    #2563eb,
+    #60a5fa
   );
 
   --gradient-dark: linear-gradient(
     145deg,
-    #080b14,
-    #151b2d,
-    #24203e
+    #101828,
+    #263449
   );
 
   --gradient-primary: linear-gradient(
-    120deg,
-    #5030b5,
-    #6941c6
+    135deg,
+    #1d4ed8,
+    #2563eb
   );
 
   /* Existing variables - backward compatibility */
-  --navy-900: #080b14;
-  --navy-800: #151b2d;
-  --navy-700: #28334c;
 
-  --violet-600: #5935b5;
-  --violet-500: #6941c6;
-  --violet-400: #9b6dff;
-  --violet-100: #eae3ff;
-  --violet-50: #f6f3ff;
+  --navy-900: #101828;
+  --navy-800: #1e293b;
+  --navy-700: #334155;
+
+  --violet-600: #1d4ed8;
+  --violet-500: #2563eb;
+  --violet-400: #3b82f6;
+  --violet-100: #dbeafe;
+  --violet-50: #eff6ff;
 
   /* Neutral surfaces */
-  --white: #ffffff;
-  --gray-50: #f5f7fb;
-  --gray-100: #edf0f6;
-  --gray-200: #dfe4ee;
-  --gray-400: #929db2;
-  --gray-600: #526078;
-  --gray-900: #151b2d;
 
-  /* Semantic colors */
+  --white: #ffffff;
+  --gray-50: #f8fafc;
+  --gray-100: #f1f5f9;
+  --gray-200: #e2e8f0;
+  --gray-400: #94a3b8;
+  --gray-600: #475569;
+  --gray-900: #101828;
+
+  /* Semantic colours */
+
   --success: #047857;
   --danger: #dc2626;
   --warning: #b45309;
   --star: #f5a524;
 
   /* Typography */
+
   --font-heading: 'Sora', system-ui, sans-serif;
   --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
 
-  /* Spacing system */
+  /* Spacing */
+
   --space-xs: 4px;
   --space-sm: 8px;
   --space-md: 16px;
@@ -70,34 +92,47 @@
   --space-2xl: 48px;
   --space-3xl: 64px;
 
-  /* Shape */
+  /* Border radius */
+
   --radius-sm: 8px;
   --radius-md: 14px;
   --radius-lg: 22px;
   --radius-xl: 30px;
   --radius-pill: 999px;
 
-  /* Depth and shadows */
-  --shadow-sm: 0 2px 8px rgba(8, 11, 20, 0.06);
-  --shadow-md: 0 12px 32px rgba(8, 11, 20, 0.09);
-  --shadow-lg: 0 24px 60px rgba(8, 11, 20, 0.15);
+  /* Soft premium shadows */
+
+  --shadow-sm:
+    0 2px 8px rgba(15, 23, 42, 0.05);
+
+  --shadow-md:
+    0 12px 32px rgba(15, 23, 42, 0.08);
+
+  --shadow-lg:
+    0 24px 60px rgba(15, 23, 42, 0.12);
 
   --shadow-aurora:
-    0 0 24px rgba(0, 229, 195, 0.16),
-    0 0 48px rgba(155, 109, 255, 0.12);
+    0 8px 24px rgba(37, 99, 235, 0.12);
 
   /* Glass surfaces */
-  --glass-dark: rgba(21, 27, 45, 0.72);
-  --glass-light: rgba(255, 255, 255, 0.82);
-  --glass-border: rgba(255, 255, 255, 0.14);
+
+  --glass-dark: rgba(16, 24, 40, 0.85);
+  --glass-light: rgba(255, 255, 255, 0.85);
+  --glass-border: rgba(148, 163, 184, 0.20);
   --glass-blur: 18px;
 
   /* Layout */
+
   --container: 1240px;
   --nav-height: 72px;
 
-  /* Motion */
+  /* Smooth animations */
+
   --transition: 180ms ease;
-  --transition-smooth: 350ms cubic-bezier(0.22, 1, 0.36, 1);
-  --transition-slow: 600ms cubic-bezier(0.22, 1, 0.36, 1);
+
+  --transition-smooth:
+    350ms cubic-bezier(0.22, 1, 0.36, 1);
+
+  --transition-slow:
+    600ms cubic-bezier(0.22, 1, 0.36, 1);
 }

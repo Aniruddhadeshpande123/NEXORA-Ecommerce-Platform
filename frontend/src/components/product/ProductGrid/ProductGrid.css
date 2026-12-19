@@ -60,3 +60,35 @@
     background-position: -200% 0;
   }
 }
+
+
+/* Pearl White product grid refinements */
+
+.product-grid {
+  grid-template-columns:
+    repeat(auto-fill, minmax(230px, 1fr));
+
+  gap: 24px;
+}
+
+.product-skeleton {
+  background: #ffffff;
+  border: 1px solid #e7e9ee;
+  border-radius: 24px;
+}
+
+@media (max-width: 560px) {
+  .product-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-skeleton__image,
+  .product-skeleton__line {
+    animation: none;
+  }
+}

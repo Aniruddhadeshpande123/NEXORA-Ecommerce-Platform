@@ -356,3 +356,110 @@
     transform: none;
   }
 }
+
+/* ========================================
+   NEXORA - Pearl White Premium Navigation
+   ======================================== */
+
+.navbar {
+  background: rgba(255, 255, 255, 0.94);
+  color: #101828;
+  border-bottom: 1px solid #e2e8f0;
+
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+}
+
+.navbar--scrolled {
+  background: rgba(255, 255, 255, 0.90);
+  box-shadow: 0 8px 30px rgba(15, 23, 42, 0.07);
+}
+
+.navbar__link {
+  color: #475569;
+}
+
+.navbar__link:hover,
+.navbar__link.is-active {
+  color: #1d4ed8;
+  background: #eff6ff;
+}
+
+.navbar__link::after {
+  background: #2563eb;
+}
+
+/* Account controls */
+
+.navbar .user-menu,
+.navbar .user-menu a,
+.navbar .user-menu button {
+  color: #101828;
+}
+
+.navbar .user-menu a:hover,
+.navbar .user-menu button:hover {
+  color: #2563eb;
+}
+
+/* Shopping cart and mobile menu */
+
+.navbar__cart,
+.navbar__toggle {
+  color: #101828;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .navbar__cart:hover,
+  .navbar__toggle:hover {
+    color: #2563eb;
+    background: #eff6ff;
+    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.10);
+    transform: translateY(-2px);
+  }
+}
+
+/* Cart item counter */
+
+.navbar__badge {
+  color: #ffffff;
+  background: #2563eb;
+  border: 2px solid #ffffff;
+}
+
+/* Remove excessive neon lighting */
+
+.navbar__aurora {
+  display: none;
+  animation: none;
+}
+
+/* Mobile navigation drawer */
+
+@media (max-width: 1180px) {
+  .navbar__drawer:not([hidden]) {
+    background: #ffffff;
+    border-top: 1px solid #e2e8f0;
+  }
+
+  .navbar__drawer-actions {
+    border-top: 1px solid #e2e8f0;
+  }
+}
+
+/* Keyboard accessibility */
+
+.navbar :focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar__cart:hover,
+  .navbar__toggle:hover {
+    transform: none;
+  }
+}

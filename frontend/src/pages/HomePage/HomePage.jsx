@@ -48,7 +48,7 @@ function HomePage() {
     <>
       <HeroSection />
 
-      <section className="section">
+     <section className="section home__categories">
         <div className="container">
           <div className="section-head">
             <div>
@@ -59,7 +59,16 @@ function HomePage() {
               View all
             </Link>
           </div>
-          <CategoryGrid categories={categories} loading={loading} />
+        {error ? (
+  <p className="home__error" role="alert">
+    We could not load categories. Please try again later.
+  </p>
+) : (
+  <CategoryGrid
+    categories={categories}
+    loading={loading}
+  />
+)}
         </div>
       </section>
 

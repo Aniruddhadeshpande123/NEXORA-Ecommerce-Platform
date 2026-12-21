@@ -1,6 +1,8 @@
 package com.nexora.product.service;
 
+import com.nexora.product.dto.ProductRequest;
 import com.nexora.product.dto.ProductResponse;
+
 import java.util.List;
 
 public interface ProductService {
@@ -12,4 +14,13 @@ public interface ProductService {
     );
 
     ProductResponse getProductById(Long id);
+
+    ProductResponse createProduct(ProductRequest request);
+
+    ProductResponse updateProduct(
+            Long id,
+            ProductRequest request
+    );
+
+    void deleteProduct(Long id);
 }

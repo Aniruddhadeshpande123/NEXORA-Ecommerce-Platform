@@ -52,6 +52,11 @@ public class SecurityConfig {
                     "/actuator/health"
                 ).permitAll()
 
+                .requestMatchers(
+                    HttpMethod.GET,
+                    "/api/auth/me"
+                ).authenticated()
+
                 .anyRequest().denyAll()
             )
 

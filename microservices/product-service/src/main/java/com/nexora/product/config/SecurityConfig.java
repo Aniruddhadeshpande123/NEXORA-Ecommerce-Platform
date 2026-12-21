@@ -1,6 +1,8 @@
 package com.nexora.product.config;
 
 import com.nexora.product.security.AuthServiceClient;
+import com.nexora.product.security.InternalAuthenticationFilter;
+import org.springframework.beans.factory.annotation.Value;
 import com.nexora.product.security.ProductAuthenticationFilter;
 
 import jakarta.servlet.DispatcherType;
@@ -18,7 +20,8 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(
             HttpSecurity http,
-            AuthServiceClient authServiceClient
+            AuthServiceClient authServiceClient,
+            @Value("${internal.service.secret}") String internalSecret
     ) throws Exception {
 
         var authenticationFilter =
@@ -37,6 +40,13 @@ public class SecurityConfig {
 
             .authorizeHttpRequests(auth -> auth
                 .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
+
+                .requestMatchers(
+                    HttpMethod.POST,
+                    "/api/internal/inventory/reserve",
+                    "/api/internal/inventory/confirm",
+                    "/api/internal/inventory/release"
+                ).hasRole("INTERNAL")
 
                 .requestMatchers(
                     HttpMethod.GET,
@@ -80,6 +90,11 @@ public class SecurityConfig {
             .httpBasic(basic -> basic.disable())
 
             .formLogin(form -> form.disable())
+
+            .addFilterBefore(
+                new InternalAuthenticationFilter(internalSecret),
+                UsernamePasswordAuthenticationFilter.class
+            )
 
             .addFilterBefore(
                 authenticationFilter,

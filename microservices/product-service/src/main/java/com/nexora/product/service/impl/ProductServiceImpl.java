@@ -3,6 +3,8 @@ package com.nexora.product.service.impl;
 import com.nexora.product.dto.ProductRequest;
 import com.nexora.product.dto.ProductResponse;
 import com.nexora.product.entity.Product;
+import com.nexora.product.entity.ReservationStatus;
+import com.nexora.product.repository.StockReservationRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.server.ResponseStatusException;
 
@@ -26,6 +28,7 @@ public class ProductServiceImpl implements ProductService {
 
     // "final" = must be set once (in the constructor) and never changed.
     private final ProductRepository productRepository;
+    private final StockReservationRepository reservationRepository;
 
     /**
      * CONSTRUCTOR INJECTION (Dependency Injection).
@@ -35,8 +38,11 @@ public class ProductServiceImpl implements ProductService {
      * With a single constructor, Spring does this automatically; the
      * @Autowired annotation is not needed.
      */
-    public ProductServiceImpl(ProductRepository productRepository) {
+    public ProductServiceImpl(
+            ProductRepository productRepository,
+            StockReservationRepository reservationRepository) {
         this.productRepository = productRepository;
+        this.reservationRepository = reservationRepository;
     }
 
     /**
@@ -96,6 +102,17 @@ public class ProductServiceImpl implements ProductService {
         }
         validatePrices(request);
 
+        if (reservationRepository.existsByProductIdAndStatus(
+                id, ReservationStatus.RESERVED)
+                && !java.util.Objects.equals(
+                    product.getStock(), request.stock())) {
+
+            throw new ResponseStatusException(
+                HttpStatus.CONFLICT,
+                "Cannot modify stock while active reservations exist"
+            );
+        }
+
         ProductMapper.updateEntity(product, request);        // change the fields
         // save() on an entity that already has an id runs an UPDATE.
         // saveAndFlush sends it to MySQL now, so updatedAt is filled in the response.
@@ -107,6 +124,17 @@ public class ProductServiceImpl implements ProductService {
     @Transactional
     public void deleteProduct(Long id) {
         Product product = productRepository.findByIdForUpdate(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Product not found"));            // 404 if missing
+        if (reservationRepository.existsByProductIdAndStatus(
+                id, ReservationStatus.RESERVED)
+                || reservationRepository.existsByProductIdAndStatus(
+                id, ReservationStatus.CONFIRMED)) {
+
+            throw new ResponseStatusException(
+                HttpStatus.CONFLICT,
+                "Cannot delete product with active or confirmed reservations"
+            );
+        }
+
         productRepository.delete(product);                   // DELETE FROM products WHERE id = ?
     }
 

@@ -51,6 +51,9 @@ public class Order {
     @Column(nullable = false, length = 24)
     private PaymentStatus paymentStatus = PaymentStatus.PENDING;
 
+    @Column(name = "razorpay_payment_id", unique = true, length = 100)
+    private String razorpayPaymentId;
+
     @Column(nullable = false, precision = 14, scale = 2)
     private BigDecimal subtotal = BigDecimal.ZERO;
 
@@ -188,5 +191,13 @@ public class Order {
 
     public Long getVersion() {
         return version;
+    }
+
+    public String getRazorpayPaymentId() {
+        return razorpayPaymentId;
+    }
+
+    public void setRazorpayPaymentId(String razorpayPaymentId) {
+        this.razorpayPaymentId = razorpayPaymentId;
     }
 }

@@ -21,14 +21,18 @@ public class OrderController {
 
     private final OrderService orderService;
     private final boolean checkoutEnabled;
+    private final boolean onlineCheckoutEnabled;
 
     public OrderController(
         OrderService orderService,
         @Value("${order.checkout.enabled:false}")
-        boolean checkoutEnabled
+        boolean checkoutEnabled,
+        @Value("${order.online-checkout.enabled:false}")
+        boolean onlineCheckoutEnabled
     ) {
         this.orderService = orderService;
         this.checkoutEnabled = checkoutEnabled;
+        this.onlineCheckoutEnabled = onlineCheckoutEnabled;
     }
 
     @PostMapping
@@ -44,7 +48,7 @@ public class OrderController {
             );
         }
 
-        if (request.paymentMethod() != PaymentMethod.COD) {
+        if (request.paymentMethod() != PaymentMethod.COD && !onlineCheckoutEnabled) {
             throw new ResponseStatusException(
                 HttpStatus.CONFLICT,
                 "Online payment is not available yet"

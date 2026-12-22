@@ -54,12 +54,12 @@ public class InventoryServiceImpl implements InventoryService {
 
             StockReservation reservation = existing.get();
 
-            if (!reservation.getQuantity().equals(request.quantity())) {
-                throw conflict("Reservation quantity mismatch");
-            }
-
             if (reservation.getStatus() == ReservationStatus.RELEASED) {
                 throw conflict("Reservation already released");
+            }
+
+            if (!reservation.getQuantity().equals(request.quantity())) {
+                throw conflict("Reservation quantity mismatch");
             }
 
             return toResponse(reservation);
@@ -124,8 +124,27 @@ public class InventoryServiceImpl implements InventoryService {
 
         Product product = lockProduct(productId);
 
-        StockReservation reservation =
-            findReservation(orderId, productId);
+        var existing = reservationRepository.findForUpdate(
+            orderId,
+            productId
+        );
+
+        if (existing.isEmpty()) {
+
+            StockReservation marker = new StockReservation(
+                orderId,
+                productId,
+                0
+            );
+
+            marker.setStatus(ReservationStatus.RELEASED);
+
+            return toResponse(
+                reservationRepository.saveAndFlush(marker)
+            );
+        }
+
+        StockReservation reservation = existing.get();
 
         if (reservation.getStatus() == ReservationStatus.RELEASED) {
             return toResponse(reservation);

@@ -15,19 +15,14 @@ import { getProducts } from "../api/productService";
 import "./OrderPages.css";
 
 const nextStatus = {
-  PENDING: "CONFIRMED",
   CONFIRMED: "PROCESSING",
   PROCESSING: "SHIPPED",
-  SHIPPED: "OUT_FOR_DELIVERY",
-  OUT_FOR_DELIVERY: "DELIVERED"
+  SHIPPED: "DELIVERED"
 };
 
 const paymentLabels = {
-  CASH_ON_DELIVERY: "COD",
-  UPI: "Online Payment",
-  CREDIT_CARD: "Credit Card",
-  DEBIT_CARD: "Debit Card",
-  NET_BANKING: "Net Banking"
+  COD: "Cash on Delivery",
+  RAZORPAY: "Online Payment"
 };
 
 export default function AdminDashboardPage() {
@@ -100,7 +95,10 @@ export default function AdminDashboardPage() {
   }
 
   const orderValue = orders
-    .filter(order => order.status !== "CANCELLED")
+    .filter(order =>
+      ["CONFIRMED", "PROCESSING", "SHIPPED", "DELIVERED"]
+        .includes(order.status)
+    )
     .reduce(
       (sum, order) => sum + Number(order.totalAmount),
       0
@@ -202,7 +200,7 @@ export default function AdminDashboardPage() {
 
                   <td>#{order.id}</td>
 
-                  <td>{order.fullName}</td>
+                  <td>Customer #{order.userId}</td>
 
                   <td>
                     ₹{Number(order.totalAmount)
@@ -224,7 +222,7 @@ export default function AdminDashboardPage() {
                   <td>
 
                     {order.status === "PENDING" &&
-                    order.paymentMethod !== "CASH_ON_DELIVERY" ? (
+                    order.paymentMethod === "RAZORPAY" ? (
 
                       <span style={{
                         color: "#b45309",
@@ -233,7 +231,9 @@ export default function AdminDashboardPage() {
                         Awaiting Payment
                       </span>
 
-                    ) : nextStatus[order.status] ? (
+                    ) : nextStatus[order.status] &&
+                      (order.paymentMethod === "COD" ||
+                       order.paymentStatus === "PAID") ? (
 
                       <button
                         className="order-button"

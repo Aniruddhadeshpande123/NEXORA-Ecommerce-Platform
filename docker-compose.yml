@@ -1,0 +1,122 @@
+name: nexora
+
+services:
+
+  mysql:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?required}
+      AUTH_DB_PASSWORD: ${AUTH_DB_PASSWORD:?required}
+      PRODUCT_DB_PASSWORD: ${PRODUCT_DB_PASSWORD:?required}
+      ORDER_DB_PASSWORD: ${ORDER_DB_PASSWORD:?required}
+      PAYMENT_DB_PASSWORD: ${PAYMENT_DB_PASSWORD:?required}
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./docker/mysql/init.sh:/docker-entrypoint-initdb.d/01-init.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 40s
+
+  auth-service:
+    build: ./microservices/auth-service
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      AUTH_SERVICE_HOST: 0.0.0.0
+      AUTH_DB_URL: jdbc:mysql://mysql:3306/nexora_auth_db?serverTimezone=UTC
+      AUTH_DB_USERNAME: nexora_auth_user
+      AUTH_DB_PASSWORD: ${AUTH_DB_PASSWORD:?required}
+      AUTH_JWT_SECRET: ${AUTH_JWT_SECRET:?required}
+
+  product-service:
+    build: ./microservices/product-service
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+      auth-service:
+        condition: service_started
+    environment:
+      PRODUCT_SERVICE_HOST: 0.0.0.0
+      PRODUCT_DB_URL: jdbc:mysql://mysql:3306/nexora_product_db?serverTimezone=UTC
+      PRODUCT_DB_USERNAME: nexora_product_user
+      PRODUCT_DB_PASSWORD: ${PRODUCT_DB_PASSWORD:?required}
+      AUTH_SERVICE_URL: http://auth-service:8081
+      INTERNAL_SERVICE_SECRET: ${INTERNAL_SERVICE_SECRET:?required}
+
+  order-service:
+    build: ./microservices/order-service
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+      auth-service:
+        condition: service_started
+      product-service:
+        condition: service_started
+    environment:
+      ORDER_SERVICE_HOST: 0.0.0.0
+      ORDER_DB_URL: jdbc:mysql://mysql:3306/nexora_order_db?serverTimezone=UTC
+      ORDER_DB_USERNAME: nexora_order_user
+      ORDER_DB_PASSWORD: ${ORDER_DB_PASSWORD:?required}
+      AUTH_SERVICE_URL: http://auth-service:8081
+      PRODUCT_SERVICE_URL: http://product-service:8082
+      INTERNAL_SERVICE_SECRET: ${INTERNAL_SERVICE_SECRET:?required}
+      ORDER_CHECKOUT_ENABLED: "true"
+      ORDER_ONLINE_CHECKOUT_ENABLED: "true"
+
+  payment-service:
+    build: ./microservices/payment-service
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+      order-service:
+        condition: service_started
+    environment:
+      PAYMENT_SERVICE_HOST: 0.0.0.0
+      PAYMENT_DB_URL: jdbc:mysql://mysql:3306/nexora_payment_db?serverTimezone=UTC
+      PAYMENT_DB_USERNAME: nexora_payment_user
+      PAYMENT_DB_PASSWORD: ${PAYMENT_DB_PASSWORD:?required}
+      AUTH_SERVICE_URL: http://auth-service:8081
+      ORDER_SERVICE_URL: http://order-service:8083
+      INTERNAL_SERVICE_SECRET: ${INTERNAL_SERVICE_SECRET:?required}
+      RAZORPAY_KEY_ID: ${RAZORPAY_KEY_ID:?required}
+      RAZORPAY_KEY_SECRET: ${RAZORPAY_KEY_SECRET:?required}
+      PAYMENT_CHECKOUT_ENABLED: "true"
+
+  api-gateway:
+    build: ./microservices/api-gateway
+    restart: unless-stopped
+    depends_on:
+      - auth-service
+      - product-service
+      - order-service
+      - payment-service
+    environment:
+      GATEWAY_HOST: 0.0.0.0
+      AUTH_SERVICE_URL: http://auth-service:8081
+      PRODUCT_SERVICE_URL: http://product-service:8082
+      ORDER_SERVICE_URL: http://order-service:8083
+      PAYMENT_SERVICE_URL: http://payment-service:8084
+      FRONTEND_ORIGIN: http://localhost:3000
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_BASE_URL: /api
+    restart: unless-stopped
+    depends_on:
+      - api-gateway
+    ports:
+      - "127.0.0.1:3000:80"
+
+volumes:
+  mysql-data:

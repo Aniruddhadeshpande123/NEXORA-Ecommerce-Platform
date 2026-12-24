@@ -1,25 +1,42 @@
-
 import axiosClient from "./axiosClient";
 
-// Get all payments or filter by payment status
 export const getAdminPayments = async (status = "") => {
+    const response = await axiosClient.get("/admin/payments");
 
-    const response = await axiosClient.get(
-        "/admin/payments",
-        {
-            params: status ? { status } : {}
-        }
-    );
+    const payments = response.data;
 
-    return response.data;
+    return status
+        ? payments.filter(payment => payment.status === status)
+        : payments;
 };
 
-// Get payment dashboard statistics
 export const getAdminPaymentSummary = async () => {
+    const payments = await getAdminPayments();
 
-    const response = await axiosClient.get(
-        "/admin/payments/summary"
-    );
+    const paid = payments.filter(p => p.status === "PAID");
+    const refunded = payments.filter(p => p.status === "REFUNDED");
 
-    return response.data;
+    return {
+        totalPayments: payments.length,
+
+        paidPayments: paid.length,
+
+        pendingPayments: payments.filter(
+            p => p.status === "PENDING"
+        ).length,
+
+        failedPayments: payments.filter(
+            p => p.status === "FAILED"
+        ).length,
+
+        totalPaidAmount: paid.reduce(
+            (sum, p) => sum + Number(p.amount),
+            0
+        ),
+
+        totalRefundedAmount: refunded.reduce(
+            (sum, p) => sum + Number(p.amount),
+            0
+        )
+    };
 };

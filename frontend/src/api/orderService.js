@@ -1,4 +1,3 @@
-
 import axiosClient from "./axiosClient";
 
 export async function placeOrder(data) {
@@ -24,15 +23,13 @@ export async function getAllOrders() {
 export async function updateOrderStatus(id, status) {
     const response = await axiosClient.put(
         `/admin/orders/${id}/status`,
-        null,
-        { params: { status } }
+        { status }
     );
     return response.data;
 }
 
-// Customer order cancellation
 export async function cancelOrder(id) {
-    const response = await axiosClient.put(
+    const response = await axiosClient.post(
         `/orders/${id}/cancel`
     );
     return response.data;

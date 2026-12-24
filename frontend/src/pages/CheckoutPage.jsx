@@ -22,7 +22,7 @@ export default function CheckoutPage() {
     city: "",
     state: "",
     pinCode: "",
-    paymentMethod: "CASH_ON_DELIVERY"
+    paymentMethod: "COD"
   });
 
   const [loading, setLoading] = useState(false);
@@ -31,6 +31,7 @@ export default function CheckoutPage() {
   const [verificationData, setVerificationData] = useState(null);
 
   const busy = useRef(false);
+  const checkoutRequest = useRef(null);
 
   const shipping = subtotal >= 999 ? 0 : 99;
   const total = subtotal + shipping;
@@ -67,7 +68,7 @@ export default function CheckoutPage() {
       let verifying = false;
 
       const options = {
-        key: payment.keyId,
+        key: payment.razorpayKeyId,
         amount: payment.amount,
         currency: payment.currency,
 
@@ -98,7 +99,14 @@ export default function CheckoutPage() {
           setVerificationData(data);
 
           try {
-            await verifyPayment(data);
+            const verified = await verifyPayment(data);
+
+            if (verified.status !== "PAID" ||
+                !verified.orderSynchronized) {
+              throw new Error(
+                "Payment confirmation pending. Retry verification, not payment."
+              );
+            }
             resolve();
           } catch (err) {
             reject(err);
@@ -144,14 +152,21 @@ export default function CheckoutPage() {
     try {
       // Retry verification without charging again
       if (verificationData) {
-        await verifyPayment(verificationData);
+        const verified = await verifyPayment(verificationData);
+
+        if (verified.status !== "PAID" ||
+            !verified.orderSynchronized) {
+          throw new Error(
+            "Payment confirmation pending. Retry verification."
+          );
+        }
         finishOrder(verificationData.orderId);
         return;
       }
 
       // Check SDK before creating an online order
       if (
-        form.paymentMethod !== "CASH_ON_DELIVERY" &&
+        form.paymentMethod !== "COD" &&
         typeof window.Razorpay !== "function"
       ) {
         throw new Error("Razorpay SDK is not loaded.");
@@ -161,17 +176,44 @@ export default function CheckoutPage() {
       let order = pendingOrder;
 
       if (!order) {
-        order = await placeOrder({
-          ...form,
-          items: items.map(item => ({
-            productId: item.id,
-            quantity: item.quantity
-          }))
-        });
+        if (!checkoutRequest.current) {
+          checkoutRequest.current = {
+            requestId: crypto.randomUUID(),
+            shippingAddress: [
+              form.fullName,
+              form.phone,
+              form.address,
+              form.city,
+              form.state,
+              form.pinCode
+            ].join(", "),
+            paymentMethod: form.paymentMethod,
+            items: items.map(item => ({
+              productId: item.id,
+              quantity: item.quantity
+            }))
+          };
+        }
+
+        order = await placeOrder(checkoutRequest.current);
+
+        if (order.paymentMethod === "COD" &&
+            order.status !== "CONFIRMED") {
+          throw new Error(
+            "Order is not confirmed. Check My Orders before retrying."
+          );
+        }
+
+        if (order.paymentMethod === "RAZORPAY" &&
+            order.status !== "PENDING") {
+          throw new Error(
+            "Order is not eligible for payment. Check My Orders."
+          );
+        }
       }
 
       // Cash on Delivery
-      if (form.paymentMethod === "CASH_ON_DELIVERY") {
+      if (order.paymentMethod === "COD") {
         finishOrder(order.id);
         return;
       }
@@ -185,7 +227,9 @@ export default function CheckoutPage() {
 
     } catch (err) {
       setError(
-        err.response?.data?.message ||
+        (err.response?.status === 403
+          ? "Please sign in using a customer account."
+          : err.response?.data?.message) ||
         err.message ||
         "Unable to complete your order. Please try again."
       );
@@ -220,7 +264,7 @@ export default function CheckoutPage() {
       >
         <section className="order-card">
           <fieldset
-            disabled={loading || !!pendingOrder}
+            disabled={loading || !!pendingOrder || !!checkoutRequest.current}
             style={{ border: 0, padding: 0, margin: 0 }}
           >
             <h2>Shipping Address</h2>
@@ -289,9 +333,9 @@ export default function CheckoutPage() {
                 <input
                   type="radio"
                   name="paymentMethod"
-                  value="CASH_ON_DELIVERY"
+                  value="COD"
                   checked={
-                    form.paymentMethod === "CASH_ON_DELIVERY"
+                    form.paymentMethod === "COD"
                   }
                   onChange={handleChange}
                   style={{ width: "auto" }}
@@ -308,8 +352,8 @@ export default function CheckoutPage() {
                 <input
                   type="radio"
                   name="paymentMethod"
-                  value="UPI"
-                  checked={form.paymentMethod === "UPI"}
+                  value="RAZORPAY"
+                  checked={form.paymentMethod === "RAZORPAY"}
                   onChange={handleChange}
                   style={{ width: "auto" }}
                 />
@@ -325,7 +369,7 @@ export default function CheckoutPage() {
           <h2>Order Summary</h2>
 
           {summaryItems.map(item => (
-            <div className="order-product" key={item.id}>
+            <div className="order-product" key={item.productId ?? item.id}>
               <img
                 src={item.imageUrl}
                 alt={item.productName || item.name}
@@ -359,9 +403,9 @@ export default function CheckoutPage() {
             <span>Shipping</span>
 
             <strong>
-              {(pendingOrder?.shippingFee ?? shipping) === 0
+              {(pendingOrder?.shippingCharge ?? shipping) === 0
                 ? "FREE"
-                : money(pendingOrder?.shippingFee ?? shipping)}
+                : money(pendingOrder?.shippingCharge ?? shipping)}
             </strong>
           </div>
 
@@ -377,6 +421,15 @@ export default function CheckoutPage() {
           {pendingOrder && (
             <p className="order-muted">
               Pending Order #{pendingOrder.id}
+            </p>
+          )}
+
+          {checkoutRequest.current && !pendingOrder && !loading && (
+            <p className="order-muted">
+              Your submitted details are locked. Retry this request
+              or check My Orders before starting another checkout.
+              <br />
+              <Link to="/my-orders">View My Orders</Link>
             </p>
           )}
 
@@ -402,7 +455,7 @@ export default function CheckoutPage() {
                 ? "Retry Verification"
                 : pendingOrder
                   ? "Retry Payment"
-                  : form.paymentMethod === "CASH_ON_DELIVERY"
+                  : form.paymentMethod === "COD"
                     ? "Place Order"
                     : `Pay ${money(total)}`}
           </button>

@@ -1,5 +1,6 @@
 
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, Link } from "react-router-dom";
+import { useAuth } from "./context/AuthContext";
 
 import Layout from "./components/layout/Layout";
 import ProtectedRoute from "./components/ProtectedRoute";
@@ -16,6 +17,26 @@ import CheckoutPage from "./pages/CheckoutPage";
 import OrderSuccessPage from "./pages/OrderSuccessPage";
 import MyOrdersPage from "./pages/MyOrdersPage";
 import AdminDashboardPage from "./pages/AdminDashboardPage";
+
+function CustomerOnly({ children }) {
+  const { user } = useAuth();
+
+  return (
+    <ProtectedRoute>
+      {user?.role !== "USER" ? (
+        <div className="order-container">
+          <div className="order-card success-card">
+            <h1>Customer Account Required</h1>
+            <p>Please use a customer account to shop and place orders.</p>
+            <Link className="order-button" to="/admin">
+              Admin Dashboard
+            </Link>
+          </div>
+        </div>
+      ) : children}
+    </ProtectedRoute>
+  );
+}
 
 function App() {
   return (
@@ -34,9 +55,9 @@ function App() {
         <Route
           path="/checkout"
           element={
-            <ProtectedRoute>
+            <CustomerOnly>
               <CheckoutPage />
-            </ProtectedRoute>
+            </CustomerOnly>
           }
         />
 
@@ -44,9 +65,9 @@ function App() {
         <Route
           path="/order-success/:id"
           element={
-            <ProtectedRoute>
+            <CustomerOnly>
               <OrderSuccessPage />
-            </ProtectedRoute>
+            </CustomerOnly>
           }
         />
 
@@ -54,9 +75,9 @@ function App() {
         <Route
           path="/my-orders"
           element={
-            <ProtectedRoute>
+            <CustomerOnly>
               <MyOrdersPage />
-            </ProtectedRoute>
+            </CustomerOnly>
           }
         />
 

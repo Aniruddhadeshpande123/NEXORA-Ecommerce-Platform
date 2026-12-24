@@ -279,11 +279,11 @@ export default function AdminPaymentManager() {
 
                                     <td>
                                         <strong>
-                                            {payment.customerName}
+                                            Customer #{payment.userId}
                                         </strong>
 
                                         <small>
-                                            {payment.customerEmail}
+                                            {payment.orderSynchronized ? "Order synchronized" : "Order not synchronized"}
                                         </small>
                                     </td>
 

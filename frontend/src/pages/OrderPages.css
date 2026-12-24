@@ -125,11 +125,18 @@
 }
 
 .payment-option {
-  padding: 16px;
-  background: #eef2ff;
-  border: 1px solid #6366f1;
-  border-radius: 10px;
+    padding: 16px;
+    background: #eef2ff;
+    border: 1px solid #6366f1;
+    border-radius: 10px;
 }
+
+/* Spacing between payment options */
+.payment-option + .payment-option {
+    margin-top: 12px;
+}
+
+
 
 .payment-option p {
   font-size: 13px;

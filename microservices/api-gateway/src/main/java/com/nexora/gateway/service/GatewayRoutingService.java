@@ -77,7 +77,8 @@ public class GatewayRoutingService {
 
     private String resolveService(String path) {
 
-        if (matches(path, "/api/auth")) {
+        if (matches(path, "/api/auth")
+                || matches(path, "/api/admin/customers")) {
             return authUrl;
         }
 

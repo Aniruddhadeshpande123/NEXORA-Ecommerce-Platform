@@ -57,6 +57,12 @@ public class SecurityConfig {
                     "/api/auth/me"
                 ).authenticated()
 
+                .requestMatchers(
+                    HttpMethod.GET,
+                    "/api/admin/customers",
+                    "/api/admin/customers/**"
+                ).hasRole("ADMIN")
+
                 .anyRequest().denyAll()
             )
 

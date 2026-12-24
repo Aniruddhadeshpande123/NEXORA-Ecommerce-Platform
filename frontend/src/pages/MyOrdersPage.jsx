@@ -13,14 +13,12 @@ const stages = [
   "CONFIRMED",
   "PROCESSING",
   "SHIPPED",
-  "OUT_FOR_DELIVERY",
   "DELIVERED"
 ];
 
 const cancellableStatuses = [
-  "PENDING",
   "CONFIRMED",
-  "PROCESSING"
+  "CANCEL_PENDING"
 ];
 
 export default function MyOrdersPage() {
@@ -74,7 +72,9 @@ export default function MyOrdersPage() {
       );
 
       setSuccess(
-        `Order #${orderId} cancelled successfully.`
+        updatedOrder.status === "CANCELLED"
+          ? `Order #${orderId} cancelled successfully.`
+          : `Cancellation requested for Order #${orderId}. Refresh to check status.`
       );
 
     } catch (err) {
@@ -151,7 +151,7 @@ export default function MyOrdersPage() {
 
           {order.items.map(item => (
 
-            <div className="order-product" key={item.id}>
+            <div className="order-product" key={item.productId ?? item.id}>
 
               <img
                 src={item.imageUrl}
@@ -185,7 +185,12 @@ export default function MyOrdersPage() {
 
           </div>
 
-          <p>Payment: Cash on Delivery</p>
+          <p>
+            Payment: {order.paymentMethod === "COD"
+              ? "Cash on Delivery"
+              : "Razorpay Online Payment"}
+            {" | "}{order.paymentStatus}
+          </p>
 
           {order.status !== "CANCELLED" && (
 
@@ -211,12 +216,14 @@ export default function MyOrdersPage() {
 
           {/* Cancel Order Button */}
 
-          {cancellableStatuses.includes(order.status) && (
+          {order.paymentMethod === "COD" &&
+          order.paymentStatus === "PENDING" &&
+          cancellableStatuses.includes(order.status) && (
 
             <div className="order-cancel-section">
 
               <p className="order-muted">
-                You can cancel this order before shipping.
+                Cancellation is available for eligible unpaid COD orders.
               </p>
 
               <button

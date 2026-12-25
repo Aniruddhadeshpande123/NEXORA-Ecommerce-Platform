@@ -2,6 +2,17 @@
 
 A Java-based electronics e-commerce portfolio application with a React storefront, independently structured Spring Boot services, secure checkout, inventory reservations and Docker Compose orchestration.
 
+
+![Java](https://img.shields.io/badge/Java-21-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?style=for-the-badge&logo=springboot&logoColor=white)
+![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+![JWT](https://img.shields.io/badge/JWT-000000?style=for-the-badge&logo=jsonwebtokens&logoColor=white)
+![Razorpay](https://img.shields.io/badge/Razorpay-072654?style=for-the-badge&logo=razorpay&logoColor=white)
+![Maven](https://img.shields.io/badge/Maven-C71A36?style=for-the-badge&logo=apachemaven&logoColor=white)
+
+
 ## Overview
 
 NEXORA demonstrates the evolution of a layered monolithic application into a microservices-based system. Guests can browse products; authenticated customers can place and track orders; administrators can manage products, customers, orders and payment records.
@@ -191,9 +202,6 @@ NEXORA-Ecommerce-Platform/
 - Demonstration product data and private test records are not distributed as a database dump.
 - Product archiving and licensed demo catalog assets are future improvements.
 
-## Demonstration
-
-A narrated screen recording will be linked here when available. The application currently runs locally; there is no public live deployment.
 
 ## Developer
 
